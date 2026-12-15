@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { App } from "./App";
 import type { ModelEntry } from "./lib/data";
 import { ModelTable, StateTable } from "./components/ScoreTable";
+import storyCss from "./styles/story.css?raw";
 
 describe("the sky's key", () => {
   it("says the gold dots are on their way before the data loads, with no empty brackets", () => {
@@ -72,5 +73,28 @@ describe("the state table", () => {
     const html = renderToStaticMarkup(createElement(StateTable, { states, model: "m", label: "m" }));
     const caption = html.split("<caption>")[1].split("</caption>")[0].replace(/\s+/g, " ");
     expect(caption).toContain("best of the three spelling decoders in that state");
+  });
+});
+
+describe("the method panel's toggle", () => {
+  const rule = (selector: string) => {
+    const at = storyCss.indexOf(`${selector} {`);
+    return at < 0 ? "" : storyCss.slice(at, storyCss.indexOf("}", at));
+  };
+
+  it("draws its plus as two centred bars, not a font glyph that sits off centre", () => {
+    const closed = rule(".method > summary::before");
+    expect(closed).toMatch(/content:\s*""/);
+    expect(closed.match(/linear-gradient/g)).toHaveLength(2);
+  });
+
+  it("draws its minus as one bar when the panel is open", () => {
+    const open = rule(".method[open] > summary::before");
+    expect(open).not.toMatch(/content:\s*"[^"]/);
+    expect(open.match(/linear-gradient/g)).toHaveLength(1);
+  });
+
+  it("gives its ring the soft ink, not the faint edge colour", () => {
+    expect(rule(".method > summary::before")).toMatch(/border:[^;]*var\(--ink-soft\)/);
   });
 });

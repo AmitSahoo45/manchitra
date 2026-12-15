@@ -352,19 +352,29 @@
   display: none;
 }
 
+/* The plus and minus are bars, not font glyphs, so they sit in the middle of the ring in any
+   font. Ring 32 px with a 2 px border: the bars land on whole pixels. */
 .method > summary::before {
-  content: "+";
-  display: inline-grid;
-  place-items: center;
+  content: "";
+  flex: none;
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  border: 1.5px solid var(--edge-strong);
-  font-weight: 600;
+  border: 2px solid var(--ink-soft);
+  background:
+    linear-gradient(currentColor, currentColor) center / 12px 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2px 12px no-repeat;
+  transition: border-color 0.15s;
 }
 
 .method[open] > summary::before {
-  content: "\2212";
+  background: linear-gradient(currentColor, currentColor) center / 12px 2px no-repeat;
+}
+
+@media (hover: hover) {
+  .method > summary:hover::before {
+    border-color: var(--accent-text);
+  }
 }
 
 @media (max-width: 899px) {
