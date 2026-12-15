@@ -1,0 +1,28 @@
+loading qwen3-8b (Qwen/Qwen3-8B-Base); a first run downloads the weights
+loaded in 15 s: 36 layers
+  64 of 2,647 prompts, 2 s
+  320 of 2,647 prompts, 4 s
+  576 of 2,647 prompts, 5 s
+  832 of 2,647 prompts, 7 s
+  1,088 of 2,647 prompts, 8 s
+  1,344 of 2,647 prompts, 10 s
+  1,600 of 2,647 prompts, 11 s
+  1,856 of 2,647 prompts, 13 s
+  2,176 of 2,647 prompts, 15 s
+  2,432 of 2,647 prompts, 16 s
+  2,647 of 2,647 prompts, 18 s
+qwen3-8b: load 15 s, extract 18 s -> data/acts/qwen3-8b/P1/eval
+qwen3-8b__P1__block__eval: fitting the spelling floors on 2,647 places
+fitted layer 32 (1 of 3): 342 km
+fitted layer 33 (2 of 3): 342 km
+fitted layer 34 (3 of 3): 345 km
+qwen3-8b__P1__block__eval: 2,647 places, folds over 797 blocks
+spelling floor (ridge): 553 km; centre of India: 914 km
+| layer | median km (95% CI) | spelling floor km | gain km (95% CI) | gain share |
+|---|---|---|---|---|
+| 32 | 342 (325 to 362) | 553 | 211 (192 to 233) | 38.2% |
+| 33 (chosen) | 342 (323 to 365) | 553 | 211 (192 to 232) | 38.1% |
+| 34 | 345 (324 to 370) | 553 | 208 (187 to 230) | 37.7% |
+shuffled positions, layer 33: 901 km (centre of India 914 km)
+four metros: Mumbai not in these rows, Delhi not in these rows, Chennai 273 km, Kolkata 71 km
+G1 check (gain share >= 15% and interval above 0): PASS

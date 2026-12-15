@@ -1,0 +1,9 @@
+IN.21	Odisha	Odisha	100
+IN.36	Uttar Pradesh	Uttar Pradesh	101
+IN.34	Bihar	Bihar	102
+IN.11	Himachal Pradesh	Himachal Pradesh	103
+IN.35	Madhya Pradesh	Madhya Pradesh	104
+IN.07	Delhi	Delhi	105
+IN.05	Chandigarh	Chandigarh	106
+IN.28	West Bengal	West Bengal	107
+NP.01	Elsewhere	Elsewhere	108

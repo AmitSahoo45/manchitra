@@ -1,0 +1,95 @@
+loading qwen3-8b (Qwen/Qwen3-8B-Base); a first run downloads the weights
+loaded in 82 s: 36 layers
+  64 of 965 prompts, 6 s
+  128 of 965 prompts, 6 s
+  256 of 965 prompts, 7 s
+  320 of 965 prompts, 8 s
+  448 of 965 prompts, 8 s
+  512 of 965 prompts, 9 s
+  640 of 965 prompts, 10 s
+  704 of 965 prompts, 10 s
+  832 of 965 prompts, 11 s
+  896 of 965 prompts, 11 s
+  965 of 965 prompts, 12 s
+qwen3-8b: load 82 s, extract 14 s -> data/acts/qwen3-8b/P1/dev
+qwen3-8b__P1__block__dev: fitting the spelling floors on 965 places
+fitted layer 0 (1 of 37): 666 km
+fitted layer 1 (2 of 37): 635 km
+fitted layer 2 (3 of 37): 622 km
+fitted layer 3 (4 of 37): 610 km
+fitted layer 4 (5 of 37): 600 km
+fitted layer 5 (6 of 37): 609 km
+fitted layer 6 (7 of 37): 585 km
+fitted layer 7 (8 of 37): 596 km
+fitted layer 8 (9 of 37): 597 km
+fitted layer 9 (10 of 37): 550 km
+fitted layer 10 (11 of 37): 538 km
+fitted layer 11 (12 of 37): 484 km
+fitted layer 12 (13 of 37): 472 km
+fitted layer 13 (14 of 37): 446 km
+fitted layer 14 (15 of 37): 428 km
+fitted layer 15 (16 of 37): 434 km
+fitted layer 16 (17 of 37): 432 km
+fitted layer 17 (18 of 37): 437 km
+fitted layer 18 (19 of 37): 435 km
+fitted layer 19 (20 of 37): 437 km
+fitted layer 20 (21 of 37): 424 km
+fitted layer 21 (22 of 37): 429 km
+fitted layer 22 (23 of 37): 421 km
+fitted layer 23 (24 of 37): 418 km
+fitted layer 24 (25 of 37): 424 km
+fitted layer 25 (26 of 37): 410 km
+fitted layer 26 (27 of 37): 410 km
+fitted layer 27 (28 of 37): 399 km
+fitted layer 28 (29 of 37): 400 km
+fitted layer 29 (30 of 37): 409 km
+fitted layer 30 (31 of 37): 382 km
+fitted layer 31 (32 of 37): 384 km
+fitted layer 32 (33 of 37): 381 km
+fitted layer 33 (34 of 37): 381 km
+fitted layer 34 (35 of 37): 385 km
+fitted layer 35 (36 of 37): 388 km
+fitted layer 36 (37 of 37): 397 km
+qwen3-8b__P1__block__dev: 965 places, folds over 462 blocks
+spelling floor (ridge): 597 km; centre of India: 915 km
+| layer | median km (95% CI) | spelling floor km | gain km (95% CI) | gain share |
+|---|---|---|---|---|
+| 0 | 666 (606 to 712) | 597 | -69 (-106 to -24) | -11.6% |
+| 1 | 635 (592 to 681) | 597 | -38 (-72 to -2) | -6.4% |
+| 2 | 622 (578 to 662) | 597 | -25 (-57 to 5) | -4.2% |
+| 3 | 610 (567 to 640) | 597 | -13 (-43 to 19) | -2.3% |
+| 4 | 600 (566 to 632) | 597 | -3 (-32 to 27) | -0.6% |
+| 5 | 609 (568 to 657) | 597 | -12 (-48 to 21) | -2.1% |
+| 6 | 585 (553 to 624) | 597 | 12 (-19 to 40) | 2.0% |
+| 7 | 596 (558 to 632) | 597 | 1 (-29 to 32) | 0.1% |
+| 8 | 597 (554 to 624) | 597 | -1 (-25 to 32) | -0.1% |
+| 9 | 550 (519 to 591) | 597 | 47 (12 to 75) | 7.8% |
+| 10 | 538 (502 to 566) | 597 | 59 (25 to 96) | 9.9% |
+| 11 | 484 (453 to 517) | 597 | 113 (77 to 146) | 18.9% |
+| 12 | 472 (437 to 501) | 597 | 124 (88 to 161) | 20.8% |
+| 13 | 446 (412 to 478) | 597 | 151 (113 to 190) | 25.4% |
+| 14 | 428 (405 to 457) | 597 | 169 (131 to 206) | 28.4% |
+| 15 | 434 (400 to 472) | 597 | 162 (123 to 202) | 27.2% |
+| 16 | 432 (400 to 456) | 597 | 165 (127 to 206) | 27.6% |
+| 17 | 437 (402 to 470) | 597 | 160 (121 to 200) | 26.7% |
+| 18 | 435 (403 to 465) | 597 | 162 (127 to 205) | 27.2% |
+| 19 | 437 (407 to 467) | 597 | 160 (121 to 200) | 26.8% |
+| 20 | 424 (397 to 463) | 597 | 173 (133 to 210) | 29.0% |
+| 21 | 429 (397 to 466) | 597 | 168 (126 to 205) | 28.2% |
+| 22 | 421 (390 to 466) | 597 | 176 (130 to 214) | 29.4% |
+| 23 | 418 (389 to 459) | 597 | 178 (137 to 216) | 29.9% |
+| 24 | 424 (395 to 457) | 597 | 173 (136 to 215) | 29.0% |
+| 25 | 410 (383 to 442) | 597 | 187 (152 to 226) | 31.3% |
+| 26 | 410 (378 to 444) | 597 | 187 (149 to 224) | 31.3% |
+| 27 | 399 (365 to 431) | 597 | 198 (158 to 238) | 33.1% |
+| 28 | 400 (363 to 431) | 597 | 196 (159 to 237) | 32.9% |
+| 29 | 409 (375 to 432) | 597 | 187 (151 to 229) | 31.4% |
+| 30 | 382 (353 to 414) | 597 | 215 (175 to 253) | 36.0% |
+| 31 | 384 (353 to 422) | 597 | 213 (173 to 254) | 35.7% |
+| 32 | 381 (354 to 420) | 597 | 216 (174 to 256) | 36.1% |
+| 33 (chosen) | 381 (352 to 423) | 597 | 216 (170 to 254) | 36.1% |
+| 34 | 385 (359 to 420) | 597 | 211 (169 to 248) | 35.4% |
+| 35 | 388 (357 to 426) | 597 | 208 (168 to 248) | 34.9% |
+| 36 | 397 (358 to 422) | 597 | 199 (164 to 241) | 33.4% |
+shuffled positions, layer 33: 899 km (centre of India 915 km)
+four metros: Mumbai 278 km, Delhi not in these rows, Chennai not in these rows, Kolkata not in these rows

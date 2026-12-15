@@ -1,0 +1,52 @@
+{
+ "model_key": "sarvam-1",
+ "prompt": "P1",
+ "split": "block",
+ "pools": [
+  "eval"
+ ],
+ "tiers": null,
+ "layer": 24,
+ "n": 13802,
+ "median_km": 536.7713638120063,
+ "ci_lo": 517.9530773746923,
+ "ci_hi": 559.0892581794594,
+ "within50": 0.008766845384726852,
+ "within100": 0.03550210114476163,
+ "within250": 0.17569917403274887,
+ "r2_x": 0.3024316187250886,
+ "r2_y": 0.5752139760609285,
+ "floor_decoder": "ridge",
+ "floor_median_km": 539.2138809879992,
+ "gain_km": 2.4425171759929754,
+ "gain_ci_lo": -8.127330813516286,
+ "gain_ci_hi": 14.065721406362808,
+ "rel_gain": 0.004529774292007398,
+ "headroom_used": -0.0011190986176566175,
+ "alphas": "3162.28;3162.28;3162.28;3162.28;3162.28",
+ "floor_alphas": "1;1;1;1;1",
+ "centre_median_km": 873.518244318367,
+ "shuffled_median_km": 871.3533706112146,
+ "metros_km": {
+  "Mumbai": null,
+  "New Delhi": null,
+  "Chennai": 396.14242722859103,
+  "Kolkata": 437.3613698314281
+ },
+ "g1_pass": false,
+ "versions": {
+  "python": "3.13.18",
+  "manchitra": "0.1.0",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "pyarrow": "23.0.1",
+  "scikit-learn": "1.6.1",
+  "scipy": "1.16.3",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.27.1",
+  "tokenizers": "0.23.3",
+  "huggingface-hub": "2.7.0",
+  "bitsandbytes": "0.51.0",
+  "accelerate": "1.16.0"
+ }
+}

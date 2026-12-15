@@ -1,0 +1,12 @@
+# Default gitleaks rules, with one narrow exception.
+[extend]
+useDefault = true
+
+# results/findings/findings_trace.csv is a table of numbers. Its text column names a source
+# file, key_numbers.csv, followed by "section=...", which the generic rule reads as an API key.
+[[rules]]
+id = "generic-api-key"
+
+  [[rules.allowlists]]
+  description = "Task 10 trace table: file names and section labels, no secrets"
+  paths = ['''results/findings/findings_trace\.csv''']

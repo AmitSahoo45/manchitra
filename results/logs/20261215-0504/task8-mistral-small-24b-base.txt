@@ -1,0 +1,188 @@
+05:05:59 +0s === mistral-small-24b-base: unpack the code bundle (CPUs: 12)
+05:05:59 +0s === mistral-small-24b-base: install packages
+05:05:59 +0s $ /usr/bin/python3 -m pip install -q -e . transformers==5.27.1 accelerate==1.16.0 bitsandbytes==0.51.0
+05:06:19 +20s ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+05:06:19 +0s datasets 5.0.1 requires huggingface-hub<2.0,>=0.25.0, but you have huggingface-hub 2.7.0 which is incompatible.
+05:06:19 +0s === mistral-small-24b-base: mistralai/Mistral-Small-3.1-24B-Base-2503 at ba6496e3dce1d0bdc93848804b1d4b9d5f3c57bc, on NVIDIA L4
+05:07:00 +0s === mistral-small-24b-base: step 1 of 4, extract dev, every layer
+05:07:00 +0s $ /usr/bin/python3 -m manchitra.cli extract --model mistral-small-24b-base --places results/places_main.parquet --prompt P1 --tiers all --pool dev --layers all --out data/acts
+05:07:02 +2s loading mistral-small-24b-base (mistralai/Mistral-Small-3.1-24B-Base-2503); a first run downloads the weights
+05:07:08 +6s Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+05:07:10 +2s [transformers] `tokenizer_class` is `LlamaTokenizerFast` but `tokenizer.json` is ByteLevel; loading `TokenizersBackend`. Set `tokenizer_class` to `TokenizersBackend` in `tokenizer_config.json`.
+05:08:10 +60s ... still running (1 min)
+05:09:10 +60s ... still running (2 min)
+05:10:19 +69s ... still running (3 min)
+05:11:19 +60s ... still running (4 min)
+05:12:39 +80s ... still running (6 min)
+05:13:39 +60s ... still running (7 min)
+05:14:39 +60s ... still running (8 min)
+05:15:39 +60s ... still running (9 min)
+05:16:39 +60s ... still running (10 min)
+05:17:02 +23s [transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+05:17:11 +9s loaded in 609 s: 40 layers
+05:17:18 +7s   64 of 5,000 prompts, 7 s
+05:17:26 +8s   512 of 5,000 prompts, 15 s
+05:17:35 +9s   1,024 of 5,000 prompts, 24 s
+05:17:45 +10s   1,536 of 5,000 prompts, 34 s
+05:17:55 +10s   2,048 of 5,000 prompts, 44 s
+05:18:08 +14s   2,560 of 5,000 prompts, 58 s
+05:18:17 +8s   3,008 of 5,000 prompts, 66 s
+05:18:27 +10s   3,520 of 5,000 prompts, 76 s
+05:18:36 +10s   4,032 of 5,000 prompts, 86 s
+05:18:50 +13s   4,544 of 5,000 prompts, 99 s
+05:18:59 +9s   5,000 of 5,000 prompts, 108 s
+05:19:10 +11s mistral-small-24b-base: load 609 s, extract 119 s -> data/acts/mistral-small-24b-base/P1/dev
+05:19:14 +4s === mistral-small-24b-base: pack step 1: data/acts/mistral-small-24b-base/P1/dev
+05:37:20 +0s === mistral-small-24b-base: step 2 of 4, probe dev
+05:37:20 +0s $ /usr/bin/python3 -m manchitra.cli probe --acts data/acts/mistral-small-24b-base/P1/dev --places results/places_main.parquet --out results
+05:37:22 +2s mistral-small-24b-base__P1__block__dev: fitting the spelling floors on 5,000 places
+05:38:22 +60s ... still running (1 min)
+05:39:05 +43s fitted layer 0 (1 of 41): 670 km
+05:39:44 +39s fitted layer 1 (2 of 41): 604 km
+05:40:27 +43s fitted layer 2 (3 of 41): 600 km
+05:41:08 +42s fitted layer 3 (4 of 41): 591 km
+05:41:49 +41s fitted layer 4 (5 of 41): 582 km
+05:42:31 +42s fitted layer 5 (6 of 41): 567 km
+05:43:20 +48s fitted layer 6 (7 of 41): 556 km
+05:44:02 +42s fitted layer 7 (8 of 41): 540 km
+05:44:43 +42s fitted layer 8 (9 of 41): 521 km
+05:45:25 +41s fitted layer 9 (10 of 41): 520 km
+05:46:07 +42s fitted layer 10 (11 of 41): 510 km
+05:46:56 +50s fitted layer 11 (12 of 41): 499 km
+05:47:39 +42s fitted layer 12 (13 of 41): 490 km
+05:48:22 +43s fitted layer 13 (14 of 41): 487 km
+05:49:03 +42s fitted layer 14 (15 of 41): 486 km
+05:49:45 +42s fitted layer 15 (16 of 41): 482 km
+05:50:27 +42s fitted layer 16 (17 of 41): 484 km
+05:51:10 +43s fitted layer 17 (18 of 41): 485 km
+05:51:53 +43s fitted layer 18 (19 of 41): 472 km
+05:52:35 +42s fitted layer 19 (20 of 41): 470 km
+05:53:18 +43s fitted layer 20 (21 of 41): 461 km
+05:54:01 +43s fitted layer 21 (22 of 41): 455 km
+05:54:43 +42s fitted layer 22 (23 of 41): 455 km
+05:55:27 +44s fitted layer 23 (24 of 41): 446 km
+05:56:10 +43s fitted layer 24 (25 of 41): 446 km
+05:56:53 +42s fitted layer 25 (26 of 41): 446 km
+05:57:34 +41s fitted layer 26 (27 of 41): 442 km
+05:58:16 +42s fitted layer 27 (28 of 41): 435 km
+05:58:57 +42s fitted layer 28 (29 of 41): 436 km
+05:59:41 +43s fitted layer 29 (30 of 41): 438 km
+06:00:23 +43s fitted layer 30 (31 of 41): 434 km
+06:01:05 +41s fitted layer 31 (32 of 41): 433 km
+06:01:47 +43s fitted layer 32 (33 of 41): 435 km
+06:02:28 +41s fitted layer 33 (34 of 41): 436 km
+06:03:10 +42s fitted layer 34 (35 of 41): 438 km
+06:03:53 +42s fitted layer 35 (36 of 41): 440 km
+06:04:34 +42s fitted layer 36 (37 of 41): 441 km
+06:05:17 +43s fitted layer 37 (38 of 41): 448 km
+06:06:02 +44s fitted layer 38 (39 of 41): 447 km
+06:06:45 +43s fitted layer 39 (40 of 41): 447 km
+06:07:27 +42s fitted layer 40 (41 of 41): 453 km
+06:07:28 +1s mistral-small-24b-base__P1__block__dev: 5,000 places, folds over 971 blocks
+06:07:28 +0s spelling floor (ridge): 577 km; centre of India: 922 km
+06:07:28 +0s | layer | median km (95% CI) | spelling floor km | gain km (95% CI) | gain share |
+06:07:28 +0s |---|---|---|---|---|
+06:07:28 +0s | 0 | 670 (642 to 702) | 577 | -94 (-114 to -76) | -16.2% |
+06:07:28 +0s | 1 | 604 (579 to 638) | 577 | -28 (-46 to -14) | -4.8% |
+06:07:28 +0s | 2 | 600 (573 to 626) | 577 | -23 (-37 to -8) | -4.0% |
+06:07:28 +0s | 3 | 591 (568 to 618) | 577 | -14 (-29 to -2) | -2.4% |
+06:07:28 +0s | 4 | 582 (556 to 604) | 577 | -5 (-18 to 9) | -0.9% |
+06:07:28 +0s | 5 | 567 (545 to 593) | 577 | 10 (-5 to 22) | 1.7% |
+06:07:28 +0s | 6 | 556 (534 to 581) | 577 | 20 (5 to 35) | 3.5% |
+06:07:28 +0s | 7 | 540 (518 to 564) | 577 | 37 (23 to 51) | 6.4% |
+06:07:28 +0s | 8 | 521 (498 to 546) | 577 | 55 (39 to 71) | 9.6% |
+06:07:28 +0s | 9 | 520 (496 to 541) | 577 | 56 (41 to 74) | 9.7% |
+06:07:28 +0s | 10 | 510 (489 to 527) | 577 | 67 (51 to 83) | 11.6% |
+06:07:28 +0s | 11 | 499 (478 to 520) | 577 | 77 (62 to 94) | 13.4% |
+06:07:28 +0s | 12 | 490 (467 to 512) | 577 | 87 (69 to 105) | 15.1% |
+06:07:28 +0s | 13 | 487 (466 to 510) | 577 | 90 (71 to 106) | 15.5% |
+06:07:28 +0s | 14 | 486 (463 to 505) | 577 | 91 (74 to 109) | 15.7% |
+06:07:28 +0s | 15 | 482 (461 to 501) | 577 | 95 (77 to 113) | 16.4% |
+06:07:28 +0s | 16 | 484 (465 to 505) | 577 | 93 (75 to 109) | 16.0% |
+06:07:28 +0s | 17 | 485 (464 to 505) | 577 | 92 (76 to 110) | 15.9% |
+06:07:28 +0s | 18 | 472 (454 to 495) | 577 | 105 (88 to 121) | 18.1% |
+06:07:28 +0s | 19 | 470 (448 to 493) | 577 | 107 (87 to 125) | 18.5% |
+06:07:28 +0s | 20 | 461 (442 to 484) | 577 | 116 (96 to 133) | 20.1% |
+06:07:28 +0s | 21 | 455 (436 to 478) | 577 | 122 (102 to 140) | 21.2% |
+06:07:28 +0s | 22 | 455 (435 to 479) | 577 | 122 (102 to 140) | 21.1% |
+06:07:28 +0s | 23 | 446 (426 to 471) | 577 | 130 (110 to 149) | 22.6% |
+06:07:28 +0s | 24 | 446 (424 to 472) | 577 | 131 (110 to 151) | 22.7% |
+06:07:28 +0s | 25 | 446 (426 to 471) | 577 | 130 (111 to 149) | 22.6% |
+06:07:28 +0s | 26 | 442 (420 to 465) | 577 | 134 (115 to 152) | 23.3% |
+06:07:28 +0s | 27 | 435 (418 to 457) | 577 | 142 (122 to 159) | 24.6% |
+06:07:28 +0s | 28 | 436 (416 to 461) | 577 | 141 (119 to 159) | 24.4% |
+06:07:28 +0s | 29 | 438 (415 to 462) | 577 | 139 (118 to 158) | 24.1% |
+06:07:28 +0s | 30 | 434 (413 to 457) | 577 | 142 (122 to 160) | 24.7% |
+06:07:28 +0s | 31 (chosen) | 433 (415 to 459) | 577 | 144 (122 to 160) | 24.9% |
+06:07:28 +0s | 32 | 435 (415 to 457) | 577 | 141 (123 to 159) | 24.5% |
+06:07:28 +0s | 33 | 436 (415 to 457) | 577 | 141 (122 to 160) | 24.4% |
+06:07:28 +0s | 34 | 438 (418 to 459) | 577 | 139 (121 to 158) | 24.1% |
+06:07:28 +0s | 35 | 440 (420 to 461) | 577 | 137 (119 to 156) | 23.7% |
+06:07:28 +0s | 36 | 441 (424 to 464) | 577 | 135 (115 to 154) | 23.5% |
+06:07:28 +0s | 37 | 448 (428 to 471) | 577 | 129 (109 to 148) | 22.3% |
+06:07:28 +0s | 38 | 447 (429 to 470) | 577 | 130 (110 to 148) | 22.5% |
+06:07:28 +0s | 39 | 447 (429 to 470) | 577 | 130 (110 to 148) | 22.5% |
+06:07:28 +0s | 40 | 453 (433 to 475) | 577 | 124 (106 to 144) | 21.5% |
+06:08:10 +43s shuffled positions, layer 31: 925 km (centre of India 922 km)
+06:08:10 +0s four metros: Mumbai 374 km, New Delhi 587 km, Chennai not in these rows, Kolkata not in these rows
+06:08:11 +0s === mistral-small-24b-base: pack step 2: results/layers/mistral-small-24b-base__P1__block__dev.csv, results/oof/mistral-small-24b-base__P1__block__dev.parquet, results/oof/mistral-small-24b-base__P1__block__dev__floor-gbt.parquet, results/oof/mistral-small-24b-base__P1__block__dev__floor-ridge.parquet
+06:08:21 +0s === mistral-small-24b-base: step 3 of 4, extract eval, the best dev layer and its neighbours
+06:08:21 +0s $ /usr/bin/python3 -m manchitra.cli extract --model mistral-small-24b-base --places results/places_main.parquet --prompt P1 --tiers all --pool eval --layers-from results/layers/mistral-small-24b-base__P1__block__dev.csv --out data/acts
+06:08:23 +1s loading mistral-small-24b-base (mistralai/Mistral-Small-3.1-24B-Base-2503); a first run downloads the weights
+06:08:27 +5s [transformers] `tokenizer_class` is `LlamaTokenizerFast` but `tokenizer.json` is ByteLevel; loading `TokenizersBackend`. Set `tokenizer_class` to `TokenizersBackend` in `tokenizer_config.json`.
+06:09:27 +60s ... still running (1 min)
+06:10:27 +60s ... still running (2 min)
+06:10:51 +24s [transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+06:10:54 +3s loaded in 151 s: 40 layers
+06:10:59 +5s   64 of 13,802 prompts, 5 s
+06:11:23 +25s   1,408 of 13,802 prompts, 29 s
+06:11:49 +26s   2,816 of 13,802 prompts, 55 s
+06:12:14 +25s   4,160 of 13,802 prompts, 80 s
+06:12:41 +27s   5,568 of 13,802 prompts, 107 s
+06:13:07 +26s   6,912 of 13,802 prompts, 132 s
+06:13:33 +26s   8,320 of 13,802 prompts, 159 s
+06:13:59 +26s   9,664 of 13,802 prompts, 185 s
+06:14:25 +26s   11,072 of 13,802 prompts, 211 s
+06:14:53 +28s   12,480 of 13,802 prompts, 239 s
+06:15:19 +26s   13,802 of 13,802 prompts, 265 s
+06:15:22 +3s mistral-small-24b-base: load 151 s, extract 268 s -> data/acts/mistral-small-24b-base/P1/eval
+06:15:26 +4s === mistral-small-24b-base: pack step 3: data/acts/mistral-small-24b-base/P1/eval
+06:19:03 +0s === mistral-small-24b-base: step 4 of 4, probe eval
+06:19:03 +0s $ /usr/bin/python3 -m manchitra.cli probe --acts data/acts/mistral-small-24b-base/P1/eval --places results/places_main.parquet --out results --best-layer-from results/layers/mistral-small-24b-base__P1__block__dev.csv
+06:19:05 +2s mistral-small-24b-base__P1__block__eval: fitting the spelling floors on 13,802 places
+06:20:05 +60s ... still running (1 min)
+06:21:05 +60s ... still running (2 min)
+06:22:05 +60s ... still running (3 min)
+06:23:05 +60s ... still running (4 min)
+06:24:05 +60s ... still running (5 min)
+06:25:05 +60s ... still running (6 min)
+06:26:05 +60s ... still running (7 min)
+06:27:05 +60s ... still running (8 min)
+06:28:05 +60s ... still running (9 min)
+06:29:05 +60s ... still running (10 min)
+06:30:05 +60s ... still running (11 min)
+06:31:05 +60s ... still running (12 min)
+06:32:05 +60s ... still running (13 min)
+06:32:14 +9s fitted layer 30 (1 of 3): 426 km
+06:33:14 +60s ... still running (14 min)
+06:34:14 +60s ... still running (15 min)
+06:35:14 +60s ... still running (16 min)
+06:35:44 +30s fitted layer 31 (2 of 3): 429 km
+06:36:44 +60s ... still running (18 min)
+06:37:44 +60s ... still running (19 min)
+06:38:44 +60s ... still running (20 min)
+06:39:03 +19s fitted layer 32 (3 of 3): 429 km
+06:39:05 +3s mistral-small-24b-base__P1__block__eval: 13,802 places, folds over 1,161 blocks
+06:39:05 +0s spelling floor (ridge): 539 km; centre of India: 874 km
+06:39:05 +0s | layer | median km (95% CI) | spelling floor km | gain km (95% CI) | gain share |
+06:39:05 +0s |---|---|---|---|---|
+06:39:05 +0s | 30 | 426 (409 to 445) | 539 | 113 (102 to 126) | 20.9% |
+06:39:05 +0s | 31 (chosen) | 429 (411 to 447) | 539 | 110 (101 to 123) | 20.5% |
+06:39:05 +0s | 32 | 429 (410 to 445) | 539 | 110 (100 to 124) | 20.4% |
+06:40:05 +60s ... still running (21 min)
+06:41:05 +60s ... still running (22 min)
+06:42:05 +60s ... still running (23 min)
+06:42:32 +27s shuffled positions, layer 31: 870 km (centre of India 874 km)
+06:42:32 +0s four metros: Mumbai not in these rows, New Delhi not in these rows, Chennai 186 km, Kolkata 313 km
+06:42:32 +0s G1 check (gain share >= 15% and interval above 0): PASS
+06:42:32 +0s === mistral-small-24b-base: pack step 4: results/layers/mistral-small-24b-base__P1__block__eval.csv, results/oof/mistral-small-24b-base__P1__block__eval.parquet, results/oof/mistral-small-24b-base__P1__block__eval__floor-gbt.parquet, results/oof/mistral-small-24b-base__P1__block__eval__floor-ridge.parquet, results/gates/mistral-small-24b-base__P1__block__eval.json

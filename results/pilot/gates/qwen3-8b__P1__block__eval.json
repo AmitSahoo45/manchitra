@@ -1,0 +1,38 @@
+{
+ "model_key": "qwen3-8b",
+ "prompt": "P1",
+ "split": "block",
+ "pools": [
+  "eval"
+ ],
+ "tiers": [
+  "city",
+  "town"
+ ],
+ "layer": 33,
+ "n": 2647,
+ "median_km": 342.0679175951218,
+ "ci_lo": 322.9006288844905,
+ "ci_hi": 365.2111640195914,
+ "within50": 0.018511522478277295,
+ "within100": 0.07555723460521345,
+ "within250": 0.33396297695504346,
+ "r2_x": 0.48900240633281833,
+ "r2_y": 0.7598932791192617,
+ "floor_decoder": "ridge",
+ "floor_median_km": 552.9674998679626,
+ "gain_km": 210.8995822728408,
+ "gain_ci_lo": 191.97038809919766,
+ "gain_ci_hi": 231.9912643549606,
+ "rel_gain": 0.38139598136092867,
+ "headroom_used": 0.39780087202433545,
+ "centre_median_km": 913.9775563455422,
+ "shuffled_median_km": 901.482662564102,
+ "metros_km": {
+  "Mumbai": null,
+  "Delhi": null,
+  "Chennai": 273.05753672617516,
+  "Kolkata": 71.1540580655442
+ },
+ "g1_pass": true
+}

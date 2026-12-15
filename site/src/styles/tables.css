@@ -1,0 +1,88 @@
+/* Sortable tables: the scorecard table view and the states. */
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+caption {
+  text-align: left;
+  color: var(--muted);
+  padding-bottom: var(--space-3);
+  max-width: var(--measure);
+}
+
+th,
+td {
+  text-align: left;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+thead th {
+  border-bottom: 1.5px solid var(--rule);
+}
+
+tbody th {
+  font-weight: 600;
+}
+
+th.row-group {
+  padding-top: var(--space-4);
+  font-weight: 700;
+  border-bottom: 1.5px solid var(--rule);
+}
+
+td {
+  white-space: nowrap;
+}
+
+.row-note {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  white-space: normal;
+}
+
+.sort {
+  font: inherit;
+  font-weight: 650;
+  color: var(--fg);
+  background: none;
+  border: 0;
+  padding: var(--space-2) 0;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+th[aria-sort="ascending"] .sort::after {
+  content: " ↑";
+}
+
+th[aria-sort="descending"] .sort::after {
+  content: " ↓";
+}
+
+/* Phones: the five columns fit from 360 px wide; narrower screens scroll the table. */
+@media (max-width: 480px) {
+  table {
+    font-size: 13px;
+  }
+
+  th,
+  td {
+    padding: var(--space-2) 3px;
+  }
+}
+
+@media (max-width: 380px) {
+  table {
+    font-size: 12px;
+  }
+}

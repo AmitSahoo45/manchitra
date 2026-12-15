@@ -1,0 +1,19 @@
+{
+ "model_key": "sarvam-m",
+ "repo_id": "sarvamai/sarvam-m",
+ "revision": "01534a53c46f2788e392dbb3d994e0fa8f04d3fd",
+ "quant": "4bit",
+ "gpu": "NVIDIA L4",
+ "time": "20261214-2215",
+ "load_s": 363,
+ "ok": true,
+ "n_layers": 40,
+ "d_model": 5120,
+ "path": "output_hidden_states",
+ "shapes_ok": true,
+ "finite": true,
+ "max_abs": 146.0,
+ "encode_s": 4.9,
+ "peak_gpu_gb": 15.8,
+ "minutes": 6.1
+}

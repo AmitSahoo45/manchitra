@@ -1,0 +1,137 @@
+07:24:07 +0s === sarvam-1: unpack the code bundle (CPUs: 12)
+07:24:07 +0s === sarvam-1: install packages
+07:24:07 +0s $ /usr/bin/python3 -m pip install -q -e . transformers==5.27.1 accelerate==1.16.0 bitsandbytes==0.51.0
+07:24:27 +20s ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+07:24:27 +0s datasets 5.0.1 requires huggingface-hub<2.0,>=0.25.0, but you have huggingface-hub 2.7.0 which is incompatible.
+07:24:28 +0s === sarvam-1: sarvamai/sarvam-1 at e9607337286ddf496d4a2562b194e489dcf3feea, on NVIDIA L4
+07:24:31 +0s === sarvam-1: step 1 of 4, extract dev, every layer
+07:24:31 +0s $ /usr/bin/python3 -m manchitra.cli extract --model sarvam-1 --places results/places_main.parquet --prompt P1 --tiers all --pool dev --layers all --out data/acts
+07:24:33 +2s loading sarvam-1 (sarvamai/sarvam-1); a first run downloads the weights
+07:24:39 +6s Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+07:25:18 +39s loaded in 45 s: 28 layers
+07:25:23 +5s   64 of 5,000 prompts, 5 s
+07:25:24 +1s   512 of 5,000 prompts, 6 s
+07:25:25 +1s   1,024 of 5,000 prompts, 7 s
+07:25:26 +1s   1,536 of 5,000 prompts, 8 s
+07:25:27 +1s   2,048 of 5,000 prompts, 9 s
+07:25:28 +1s   2,560 of 5,000 prompts, 10 s
+07:25:29 +1s   3,008 of 5,000 prompts, 11 s
+07:25:30 +1s   3,520 of 5,000 prompts, 12 s
+07:25:31 +1s   4,032 of 5,000 prompts, 13 s
+07:25:33 +1s   4,544 of 5,000 prompts, 15 s
+07:25:34 +1s   5,000 of 5,000 prompts, 16 s
+07:25:37 +3s sarvam-1: load 45 s, extract 19 s -> data/acts/sarvam-1/P1/dev
+07:25:40 +3s === sarvam-1: pack step 1: data/acts/sarvam-1/P1/dev
+07:30:37 +0s === sarvam-1: step 2 of 4, probe dev
+07:30:37 +0s $ /usr/bin/python3 -m manchitra.cli probe --acts data/acts/sarvam-1/P1/dev --places results/places_main.parquet --out results
+07:30:38 +1s sarvam-1__P1__block__dev: fitting the spelling floors on 5,000 places
+07:31:38 +60s ... still running (1 min)
+07:32:09 +32s fitted layer 0 (1 of 29): 717 km
+07:32:33 +23s fitted layer 1 (2 of 29): 643 km
+07:32:55 +23s fitted layer 2 (3 of 29): 640 km
+07:33:15 +19s fitted layer 3 (4 of 29): 631 km
+07:33:37 +23s fitted layer 4 (5 of 29): 626 km
+07:33:58 +21s fitted layer 5 (6 of 29): 612 km
+07:34:20 +22s fitted layer 6 (7 of 29): 618 km
+07:34:44 +24s fitted layer 7 (8 of 29): 610 km
+07:35:04 +20s fitted layer 8 (9 of 29): 611 km
+07:35:27 +22s fitted layer 9 (10 of 29): 605 km
+07:35:50 +23s fitted layer 10 (11 of 29): 621 km
+07:36:11 +21s fitted layer 11 (12 of 29): 628 km
+07:36:33 +22s fitted layer 12 (13 of 29): 619 km
+07:36:56 +23s fitted layer 13 (14 of 29): 603 km
+07:37:17 +21s fitted layer 14 (15 of 29): 607 km
+07:37:39 +22s fitted layer 15 (16 of 29): 594 km
+07:38:03 +24s fitted layer 16 (17 of 29): 590 km
+07:38:23 +21s fitted layer 17 (18 of 29): 587 km
+07:38:46 +23s fitted layer 18 (19 of 29): 583 km
+07:39:09 +23s fitted layer 19 (20 of 29): 578 km
+07:39:30 +20s fitted layer 20 (21 of 29): 576 km
+07:39:52 +22s fitted layer 21 (22 of 29): 564 km
+07:40:16 +23s fitted layer 22 (23 of 29): 558 km
+07:40:36 +21s fitted layer 23 (24 of 29): 549 km
+07:40:59 +22s fitted layer 24 (25 of 29): 544 km
+07:41:22 +23s fitted layer 25 (26 of 29): 547 km
+07:41:43 +21s fitted layer 26 (27 of 29): 547 km
+07:42:05 +22s fitted layer 27 (28 of 29): 546 km
+07:42:29 +23s fitted layer 28 (29 of 29): 551 km
+07:42:30 +1s sarvam-1__P1__block__dev: 5,000 places, folds over 971 blocks
+07:42:30 +0s spelling floor (ridge): 577 km; centre of India: 922 km
+07:42:30 +0s | layer | median km (95% CI) | spelling floor km | gain km (95% CI) | gain share |
+07:42:30 +0s |---|---|---|---|---|
+07:42:30 +0s | 0 | 717 (691 to 744) | 577 | -140 (-156 to -122) | -24.3% |
+07:42:30 +0s | 1 | 643 (619 to 668) | 577 | -66 (-82 to -50) | -11.4% |
+07:42:30 +0s | 2 | 640 (610 to 668) | 577 | -63 (-78 to -47) | -10.9% |
+07:42:30 +0s | 3 | 631 (603 to 667) | 577 | -54 (-73 to -38) | -9.4% |
+07:42:30 +0s | 4 | 626 (598 to 655) | 577 | -49 (-64 to -33) | -8.5% |
+07:42:30 +0s | 5 | 612 (587 to 638) | 577 | -36 (-49 to -21) | -6.2% |
+07:42:30 +0s | 6 | 618 (592 to 645) | 577 | -41 (-55 to -27) | -7.1% |
+07:42:30 +0s | 7 | 610 (588 to 641) | 577 | -34 (-49 to -22) | -5.8% |
+07:42:30 +0s | 8 | 611 (584 to 639) | 577 | -35 (-50 to -21) | -6.0% |
+07:42:30 +0s | 9 | 605 (581 to 631) | 577 | -28 (-41 to -14) | -4.9% |
+07:42:30 +0s | 10 | 621 (594 to 654) | 577 | -45 (-62 to -31) | -7.8% |
+07:42:30 +0s | 11 | 628 (599 to 657) | 577 | -52 (-66 to -35) | -9.0% |
+07:42:30 +0s | 12 | 619 (591 to 649) | 577 | -42 (-59 to -27) | -7.3% |
+07:42:30 +0s | 13 | 603 (578 to 635) | 577 | -27 (-44 to -12) | -4.7% |
+07:42:30 +0s | 14 | 607 (576 to 635) | 577 | -30 (-45 to -12) | -5.3% |
+07:42:30 +0s | 15 | 594 (570 to 620) | 577 | -18 (-32 to -4) | -3.1% |
+07:42:30 +0s | 16 | 590 (567 to 618) | 577 | -13 (-30 to 0) | -2.3% |
+07:42:30 +0s | 17 | 587 (561 to 614) | 577 | -10 (-25 to 3) | -1.8% |
+07:42:30 +0s | 18 | 583 (560 to 611) | 577 | -7 (-22 to 8) | -1.1% |
+07:42:30 +0s | 19 | 578 (552 to 606) | 577 | -1 (-17 to 15) | -0.2% |
+07:42:30 +0s | 20 | 576 (553 to 599) | 577 | 0 (-14 to 16) | 0.0% |
+07:42:30 +0s | 21 | 564 (540 to 586) | 577 | 13 (-1 to 28) | 2.2% |
+07:42:30 +0s | 22 | 558 (535 to 584) | 577 | 18 (1 to 34) | 3.2% |
+07:42:30 +0s | 23 | 549 (527 to 574) | 577 | 28 (11 to 44) | 4.9% |
+07:42:30 +0s | 24 (chosen) | 544 (522 to 574) | 577 | 32 (13 to 47) | 5.6% |
+07:42:30 +0s | 25 | 547 (525 to 571) | 577 | 29 (13 to 46) | 5.1% |
+07:42:30 +0s | 26 | 547 (526 to 569) | 577 | 30 (14 to 46) | 5.2% |
+07:42:30 +0s | 27 | 546 (527 to 576) | 577 | 30 (11 to 44) | 5.2% |
+07:42:30 +0s | 28 | 551 (531 to 573) | 577 | 26 (10 to 41) | 4.5% |
+07:42:49 +19s shuffled positions, layer 24: 922 km (centre of India 922 km)
+07:42:49 +0s four metros: Mumbai 663 km, New Delhi 618 km, Chennai not in these rows, Kolkata not in these rows
+07:42:49 +0s === sarvam-1: pack step 2: results/layers/sarvam-1__P1__block__dev.csv, results/oof/sarvam-1__P1__block__dev.parquet, results/oof/sarvam-1__P1__block__dev__floor-gbt.parquet, results/oof/sarvam-1__P1__block__dev__floor-ridge.parquet
+07:43:46 +0s === sarvam-1: step 3 of 4, extract eval, the best dev layer and its neighbours
+07:43:46 +0s $ /usr/bin/python3 -m manchitra.cli extract --model sarvam-1 --places results/places_main.parquet --prompt P1 --tiers all --pool eval --layers-from results/layers/sarvam-1__P1__block__dev.csv --out data/acts
+07:43:47 +1s loading sarvam-1 (sarvamai/sarvam-1); a first run downloads the weights
+07:43:57 +10s loaded in 10 s: 28 layers
+07:43:59 +2s   64 of 13,802 prompts, 2 s
+07:44:02 +3s   1,408 of 13,802 prompts, 5 s
+07:44:04 +3s   2,816 of 13,802 prompts, 7 s
+07:44:07 +3s   4,160 of 13,802 prompts, 10 s
+07:44:10 +3s   5,568 of 13,802 prompts, 12 s
+07:44:12 +3s   6,912 of 13,802 prompts, 15 s
+07:44:15 +3s   8,320 of 13,802 prompts, 18 s
+07:44:17 +3s   9,664 of 13,802 prompts, 20 s
+07:44:20 +3s   11,072 of 13,802 prompts, 23 s
+07:44:23 +3s   12,480 of 13,802 prompts, 26 s
+07:44:26 +3s   13,802 of 13,802 prompts, 29 s
+07:44:27 +1s sarvam-1: load 10 s, extract 30 s -> data/acts/sarvam-1/P1/eval
+07:44:28 +1s === sarvam-1: pack step 3: data/acts/sarvam-1/P1/eval
+07:47:14 +0s === sarvam-1: step 4 of 4, probe eval
+07:47:14 +0s $ /usr/bin/python3 -m manchitra.cli probe --acts data/acts/sarvam-1/P1/eval --places results/places_main.parquet --out results --best-layer-from results/layers/sarvam-1__P1__block__dev.csv
+07:47:15 +1s sarvam-1__P1__block__eval: fitting the spelling floors on 13,802 places
+07:48:15 +60s ... still running (1 min)
+07:49:15 +60s ... still running (2 min)
+07:50:15 +60s ... still running (3 min)
+07:51:15 +60s ... still running (4 min)
+07:52:15 +60s ... still running (5 min)
+07:53:15 +60s ... still running (6 min)
+07:54:15 +60s ... still running (7 min)
+07:55:15 +60s ... still running (8 min)
+07:56:15 +60s ... still running (9 min)
+07:57:15 +60s ... still running (10 min)
+07:57:25 +10s fitted layer 23 (1 of 3): 542 km
+07:58:06 +41s fitted layer 24 (2 of 3): 537 km
+07:58:46 +40s fitted layer 25 (3 of 3): 537 km
+07:58:49 +3s sarvam-1__P1__block__eval: 13,802 places, folds over 1,161 blocks
+07:58:49 +0s spelling floor (ridge): 539 km; centre of India: 874 km
+07:58:49 +0s | layer | median km (95% CI) | spelling floor km | gain km (95% CI) | gain share |
+07:58:49 +0s |---|---|---|---|---|
+07:58:49 +0s | 23 | 542 (522 to 561) | 539 | -3 (-12 to 9) | -0.5% |
+07:58:49 +0s | 24 (chosen) | 537 (518 to 559) | 539 | 2 (-8 to 14) | 0.5% |
+07:58:49 +0s | 25 | 537 (519 to 557) | 539 | 3 (-7 to 14) | 0.5% |
+07:59:23 +35s shuffled positions, layer 24: 871 km (centre of India 874 km)
+07:59:23 +0s four metros: Mumbai not in these rows, New Delhi not in these rows, Chennai 396 km, Kolkata 437 km
+07:59:23 +0s G1 check (gain share >= 15% and interval above 0): FAIL
+07:59:23 +0s === sarvam-1: pack step 4: results/layers/sarvam-1__P1__block__eval.csv, results/oof/sarvam-1__P1__block__eval.parquet, results/oof/sarvam-1__P1__block__eval__floor-gbt.parquet, results/oof/sarvam-1__P1__block__eval__floor-ridge.parquet, results/gates/sarvam-1__P1__block__eval.json

@@ -1,0 +1,232 @@
+/* The look-up box, the model chips, the model select and the theme toggle. */
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.lookup {
+  position: relative;
+}
+
+.lookup-label {
+  display: block;
+  font-weight: 650;
+  margin-bottom: var(--space-2);
+}
+
+.lookup input {
+  width: 100%;
+  min-height: 52px;
+  padding: var(--space-2) var(--space-4);
+  font: inherit;
+  font-size: var(--text-lg);
+  color: var(--fg);
+  background: var(--surface);
+  border: 1.5px solid var(--rule);
+  border-radius: var(--radius);
+}
+
+.lookup input::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+.lookup input:focus-visible {
+  outline-offset: 0;
+  border-color: var(--focus);
+}
+
+.matches {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  margin: var(--space-1) 0 0;
+  padding: var(--space-1) 0;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  max-height: 18rem;
+  overflow-y: auto;
+}
+
+.matches li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 44px;
+  align-items: center;
+  padding: var(--space-2) var(--space-4);
+  cursor: pointer;
+}
+
+.matches li[aria-selected="true"] {
+  background: var(--surface-2);
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.match-name {
+  font-weight: 600;
+}
+
+.match-meta {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  text-align: right;
+}
+
+.no-match {
+  margin-top: var(--space-2);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+/* Model chips */
+.switcher legend {
+  font-weight: 650;
+  margin-bottom: var(--space-2);
+  padding: 0;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--space-2);
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+  max-width: 100%;
+}
+
+.chip::before {
+  content: "";
+  grid-row: span 2;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--dot-decoded);
+}
+
+.chip-spelling::before {
+  background: var(--dot-spelling);
+}
+
+.chip input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+}
+
+.chip-name {
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.chip-note {
+  font-size: var(--text-xs);
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+.chip:hover {
+  border-color: var(--rule);
+}
+
+.chip:has(input:checked) {
+  border-color: var(--dot-decoded);
+  box-shadow: inset 0 0 0 1px var(--dot-decoded);
+}
+
+.chip-spelling:has(input:checked) {
+  border-color: var(--dot-spelling);
+  box-shadow: inset 0 0 0 1px var(--dot-spelling);
+}
+
+.chip:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.chip[data-missing] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Model select below the hero */
+.model-select {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.model-select label {
+  font-weight: 650;
+}
+
+.model-select select {
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  font: inherit;
+  color: var(--fg);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  max-width: 100%;
+}
+
+/* Theme toggle */
+.theme {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.theme-option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  font-size: var(--text-sm);
+  border-radius: calc(var(--radius) - 3px);
+  cursor: pointer;
+}
+
+.theme-option input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+}
+
+.theme-option:has(input:checked) {
+  background: var(--surface-2);
+  font-weight: 650;
+}
+
+.theme-option:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 1px;
+}

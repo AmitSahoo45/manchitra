@@ -1,0 +1,239 @@
+model_key,state,n,cells,gain_km,gain_ci_lo,gain_ci_hi
+llama31-8b,Andaman and Nicobar,96,15,-47.0,-215.7,83.9
+llama31-8b,Andhra Pradesh,547,75,24.5,-19.0,80.7
+llama31-8b,Arunachal Pradesh,272,39,91.8,-2.8,143.3
+llama31-8b,Assam,554,51,120.8,-17.7,153.2
+llama31-8b,Bihar,533,43,44.8,6.6,75.5
+llama31-8b,Chhattisgarh,495,61,-30.2,-58.0,-12.5
+llama31-8b,Dadra and Nagar Haveli and Daman and Diu,35,6,-186.0,-295.6,-69.6
+llama31-8b,Delhi,163,3,-27.5,-72.1,-11.5
+llama31-8b,Goa,247,5,-23.5,-141.4,200.6
+llama31-8b,Gujarat,599,75,-6.6,-71.2,84.5
+llama31-8b,Haryana,502,30,-65.8,-106.5,-14.7
+llama31-8b,Himachal Pradesh,456,23,28.3,-11.7,68.9
+llama31-8b,Jammu and Kashmir,500,21,15.5,-113.6,66.7
+llama31-8b,Jharkhand,486,39,9.9,-35.0,49.6
+llama31-8b,Karnataka,586,77,88.1,17.0,161.6
+llama31-8b,Kerala,748,25,-54.0,-78.5,-27.2
+llama31-8b,Ladakh,288,33,98.2,9.0,148.0
+llama31-8b,Madhya Pradesh,558,118,-16.4,-41.9,10.7
+llama31-8b,Maharashtra,628,122,47.9,1.4,83.3
+llama31-8b,Manipur,154,15,147.4,10.2,276.2
+llama31-8b,Meghalaya,141,16,-72.0,-246.7,141.0
+llama31-8b,Mizoram,137,20,-170.9,-253.3,20.1
+llama31-8b,Nagaland,153,11,99.0,-27.1,225.3
+llama31-8b,Odisha,528,66,32.1,-8.2,63.2
+llama31-8b,Puducherry,110,5,27.5,-72.6,69.7
+llama31-8b,Punjab,498,28,-52.4,-124.0,29.7
+llama31-8b,Rajasthan,545,116,-26.4,-61.1,16.1
+llama31-8b,Sikkim,173,5,82.1,-13.2,183.2
+llama31-8b,Tamil Nadu,910,61,1.4,-21.2,27.2
+llama31-8b,Telangana,482,48,13.6,-17.2,53.5
+llama31-8b,Tripura,68,8,163.6,71.3,269.0
+llama31-8b,Uttar Pradesh,563,93,1.3,-22.7,37.4
+llama31-8b,Uttarakhand,473,23,21.1,-29.9,53.9
+llama31-8b,West Bengal,528,44,166.1,91.5,250.3
+qwen3-8b,Andaman and Nicobar,96,15,-54.7,-226.9,45.2
+qwen3-8b,Andhra Pradesh,547,75,-3.4,-50.6,33.4
+qwen3-8b,Arunachal Pradesh,272,39,20.6,-76.0,62.9
+qwen3-8b,Assam,554,51,26.6,-109.9,71.7
+qwen3-8b,Bihar,533,43,20.5,-13.6,49.8
+qwen3-8b,Chhattisgarh,495,61,-27.1,-63.9,3.4
+qwen3-8b,Dadra and Nagar Haveli and Daman and Diu,35,6,-216.0,-308.4,-36.3
+qwen3-8b,Delhi,163,3,-114.8,-137.1,-15.4
+qwen3-8b,Goa,247,5,-138.9,-216.0,-16.3
+qwen3-8b,Gujarat,599,75,-104.8,-195.9,6.4
+qwen3-8b,Haryana,502,30,-84.6,-145.2,-29.7
+qwen3-8b,Himachal Pradesh,456,23,-25.9,-81.2,39.1
+qwen3-8b,Jammu and Kashmir,500,21,-25.9,-107.0,15.8
+qwen3-8b,Jharkhand,486,39,-19.2,-52.7,16.8
+qwen3-8b,Karnataka,586,77,23.3,-48.7,92.0
+qwen3-8b,Kerala,748,25,-93.3,-127.1,-64.7
+qwen3-8b,Ladakh,288,33,74.6,26.2,122.3
+qwen3-8b,Madhya Pradesh,558,118,-25.5,-52.1,3.5
+qwen3-8b,Maharashtra,628,122,-4.6,-45.4,34.4
+qwen3-8b,Manipur,154,15,33.3,-116.1,197.5
+qwen3-8b,Meghalaya,141,16,-150.9,-355.8,57.7
+qwen3-8b,Mizoram,137,20,-222.8,-342.2,-48.8
+qwen3-8b,Nagaland,153,11,-72.4,-214.2,38.1
+qwen3-8b,Odisha,528,66,-14.0,-32.9,8.5
+qwen3-8b,Puducherry,110,5,-55.5,-97.3,-10.5
+qwen3-8b,Punjab,498,28,-106.6,-172.1,-21.0
+qwen3-8b,Rajasthan,545,116,-64.3,-102.3,-13.4
+qwen3-8b,Sikkim,173,5,72.7,-89.9,86.4
+qwen3-8b,Tamil Nadu,910,61,-34.1,-51.6,-10.3
+qwen3-8b,Telangana,482,48,-39.4,-65.9,5.6
+qwen3-8b,Tripura,68,8,59.1,-3.0,170.7
+qwen3-8b,Uttar Pradesh,563,93,-13.8,-34.5,21.0
+qwen3-8b,Uttarakhand,473,23,-8.0,-62.5,31.5
+qwen3-8b,West Bengal,528,44,101.5,58.9,162.2
+sarvam-m,Andaman and Nicobar,96,15,-32.0,-180.8,49.7
+sarvam-m,Andhra Pradesh,547,75,17.2,-23.2,69.2
+sarvam-m,Arunachal Pradesh,272,39,120.4,-24.1,176.7
+sarvam-m,Assam,554,51,108.6,-13.1,147.7
+sarvam-m,Bihar,533,43,39.9,13.1,69.3
+sarvam-m,Chhattisgarh,495,61,-20.5,-60.1,-1.0
+sarvam-m,Dadra and Nagar Haveli and Daman and Diu,35,6,-146.3,-232.0,0.6
+sarvam-m,Delhi,163,3,-86.6,-116.3,-28.8
+sarvam-m,Goa,247,5,-74.4,-192.2,57.6
+sarvam-m,Gujarat,599,75,-18.2,-78.9,56.5
+sarvam-m,Haryana,502,30,-67.1,-103.4,-21.4
+sarvam-m,Himachal Pradesh,456,23,18.2,-49.0,54.5
+sarvam-m,Jammu and Kashmir,500,21,34.7,-60.8,82.8
+sarvam-m,Jharkhand,486,39,-7.8,-46.0,24.7
+sarvam-m,Karnataka,586,77,3.6,-67.2,71.9
+sarvam-m,Kerala,748,25,-97.0,-124.9,-70.3
+sarvam-m,Ladakh,288,33,114.6,33.6,185.1
+sarvam-m,Madhya Pradesh,558,118,-18.2,-45.0,7.3
+sarvam-m,Maharashtra,628,122,-6.4,-42.5,19.2
+sarvam-m,Manipur,154,15,82.9,-66.8,229.6
+sarvam-m,Meghalaya,141,16,-118.4,-309.4,113.3
+sarvam-m,Mizoram,137,20,-112.3,-194.7,40.7
+sarvam-m,Nagaland,153,11,77.7,-92.8,172.0
+sarvam-m,Odisha,528,66,33.9,3.1,62.6
+sarvam-m,Puducherry,110,5,-5.0,-29.9,11.1
+sarvam-m,Punjab,498,28,-77.4,-136.7,8.6
+sarvam-m,Rajasthan,545,116,-65.1,-97.3,-22.3
+sarvam-m,Sikkim,173,5,71.8,21.3,184.9
+sarvam-m,Tamil Nadu,910,61,-34.1,-57.0,-15.2
+sarvam-m,Telangana,482,48,9.6,-18.9,49.5
+sarvam-m,Tripura,68,8,78.3,41.7,151.4
+sarvam-m,Uttar Pradesh,563,93,-22.0,-48.6,14.7
+sarvam-m,Uttarakhand,473,23,15.3,-47.9,47.2
+sarvam-m,West Bengal,528,44,101.7,44.3,187.2
+mistral-small-24b-base,Andaman and Nicobar,96,15,9.0,-131.2,129.3
+mistral-small-24b-base,Andhra Pradesh,547,75,47.6,5.1,89.1
+mistral-small-24b-base,Arunachal Pradesh,272,39,135.3,16.7,197.5
+mistral-small-24b-base,Assam,554,51,157.2,27.0,213.6
+mistral-small-24b-base,Bihar,533,43,61.5,19.2,94.9
+mistral-small-24b-base,Chhattisgarh,495,61,-29.7,-72.9,-3.3
+mistral-small-24b-base,Dadra and Nagar Haveli and Daman and Diu,35,6,-139.2,-338.3,-15.0
+mistral-small-24b-base,Delhi,163,3,-9.6,-102.9,45.8
+mistral-small-24b-base,Goa,247,5,-35.5,-131.3,199.5
+mistral-small-24b-base,Gujarat,599,75,22.8,-57.3,119.1
+mistral-small-24b-base,Haryana,502,30,-30.6,-74.8,19.8
+mistral-small-24b-base,Himachal Pradesh,456,23,28.5,-31.8,73.0
+mistral-small-24b-base,Jammu and Kashmir,500,21,52.3,-57.8,120.1
+mistral-small-24b-base,Jharkhand,486,39,0.2,-37.6,42.7
+mistral-small-24b-base,Karnataka,586,77,92.7,22.4,165.0
+mistral-small-24b-base,Kerala,748,25,-55.7,-90.9,-20.2
+mistral-small-24b-base,Ladakh,288,33,134.2,34.1,195.8
+mistral-small-24b-base,Madhya Pradesh,558,118,12.0,-11.6,36.4
+mistral-small-24b-base,Maharashtra,628,122,68.2,23.0,106.6
+mistral-small-24b-base,Manipur,154,15,182.5,47.6,311.4
+mistral-small-24b-base,Meghalaya,141,16,68.2,-91.9,283.3
+mistral-small-24b-base,Mizoram,137,20,-46.3,-168.8,116.3
+mistral-small-24b-base,Nagaland,153,11,95.2,-64.3,289.7
+mistral-small-24b-base,Odisha,528,66,63.7,39.7,88.1
+mistral-small-24b-base,Puducherry,110,5,16.3,-21.1,39.3
+mistral-small-24b-base,Punjab,498,28,-9.9,-77.8,73.4
+mistral-small-24b-base,Rajasthan,545,116,-7.2,-38.5,29.5
+mistral-small-24b-base,Sikkim,173,5,127.5,-6.3,162.1
+mistral-small-24b-base,Tamil Nadu,910,61,11.0,-9.9,30.9
+mistral-small-24b-base,Telangana,482,48,22.4,-3.1,66.5
+mistral-small-24b-base,Tripura,68,8,240.9,169.5,354.5
+mistral-small-24b-base,Uttar Pradesh,563,93,23.0,-8.3,59.0
+mistral-small-24b-base,Uttarakhand,473,23,24.2,-20.3,51.6
+mistral-small-24b-base,West Bengal,528,44,183.9,129.3,280.6
+sarvam-1,Andaman and Nicobar,96,15,-79.1,-195.7,18.8
+sarvam-1,Andhra Pradesh,547,75,-18.8,-58.5,24.0
+sarvam-1,Arunachal Pradesh,272,39,-34.1,-122.4,37.7
+sarvam-1,Assam,554,51,-29.3,-164.0,11.9
+sarvam-1,Bihar,533,43,10.5,-21.9,37.1
+sarvam-1,Chhattisgarh,495,61,-41.2,-69.9,-11.5
+sarvam-1,Dadra and Nagar Haveli and Daman and Diu,35,6,-242.0,-366.4,28.3
+sarvam-1,Delhi,163,3,-154.5,-197.0,-63.5
+sarvam-1,Goa,247,5,-259.6,-348.3,-113.8
+sarvam-1,Gujarat,599,75,-112.2,-168.2,-23.7
+sarvam-1,Haryana,502,30,-123.9,-175.7,-74.2
+sarvam-1,Himachal Pradesh,456,23,-41.9,-108.9,7.9
+sarvam-1,Jammu and Kashmir,500,21,-45.1,-141.2,-4.9
+sarvam-1,Jharkhand,486,39,-16.8,-54.8,16.3
+sarvam-1,Karnataka,586,77,-132.4,-208.4,-32.5
+sarvam-1,Kerala,748,25,-139.6,-187.9,-91.0
+sarvam-1,Ladakh,288,33,9.2,-81.0,55.5
+sarvam-1,Madhya Pradesh,558,118,-39.5,-62.6,-14.9
+sarvam-1,Maharashtra,628,122,-12.8,-47.9,18.1
+sarvam-1,Manipur,154,15,-41.3,-212.4,118.6
+sarvam-1,Meghalaya,141,16,-213.9,-385.3,5.5
+sarvam-1,Mizoram,137,20,-380.6,-510.0,-159.8
+sarvam-1,Nagaland,153,11,-76.6,-199.4,42.1
+sarvam-1,Odisha,528,66,-0.9,-33.6,37.7
+sarvam-1,Puducherry,110,5,-33.3,-113.2,25.8
+sarvam-1,Punjab,498,28,-173.4,-241.3,-90.0
+sarvam-1,Rajasthan,545,116,-86.2,-119.9,-41.8
+sarvam-1,Sikkim,173,5,48.7,-102.8,59.3
+sarvam-1,Tamil Nadu,910,61,-66.5,-90.9,-38.3
+sarvam-1,Telangana,482,48,-81.4,-112.2,-35.9
+sarvam-1,Tripura,68,8,8.3,-38.0,80.1
+sarvam-1,Uttar Pradesh,563,93,-24.5,-51.1,9.3
+sarvam-1,Uttarakhand,473,23,-26.2,-74.8,4.5
+sarvam-1,West Bengal,528,44,63.3,26.3,116.9
+qwen3-1.7b,Andaman and Nicobar,96,15,-8.3,-155.7,69.8
+qwen3-1.7b,Andhra Pradesh,547,75,-21.3,-58.7,16.1
+qwen3-1.7b,Arunachal Pradesh,272,39,36.4,-74.3,99.4
+qwen3-1.7b,Assam,554,51,-57.6,-195.4,-20.1
+qwen3-1.7b,Bihar,533,43,16.2,-10.7,41.6
+qwen3-1.7b,Chhattisgarh,495,61,-13.5,-43.4,10.5
+qwen3-1.7b,Dadra and Nagar Haveli and Daman and Diu,35,6,-224.5,-283.9,55.3
+qwen3-1.7b,Delhi,163,3,-151.5,-190.7,-102.8
+qwen3-1.7b,Goa,247,5,-204.8,-299.3,-49.5
+qwen3-1.7b,Gujarat,599,75,-126.1,-180.7,-68.9
+qwen3-1.7b,Haryana,502,30,-144.3,-196.7,-96.7
+qwen3-1.7b,Himachal Pradesh,456,23,-59.0,-115.9,-12.2
+qwen3-1.7b,Jammu and Kashmir,500,21,-59.8,-147.6,-24.1
+qwen3-1.7b,Jharkhand,486,39,-30.5,-64.2,12.7
+qwen3-1.7b,Karnataka,586,77,-207.2,-276.6,-114.4
+qwen3-1.7b,Kerala,748,25,-175.9,-206.8,-146.2
+qwen3-1.7b,Ladakh,288,33,3.5,-86.2,45.6
+qwen3-1.7b,Madhya Pradesh,558,118,-15.0,-35.7,10.2
+qwen3-1.7b,Maharashtra,628,122,-40.4,-77.8,-2.7
+qwen3-1.7b,Manipur,154,15,-102.2,-250.9,50.6
+qwen3-1.7b,Meghalaya,141,16,-276.5,-534.0,-34.1
+qwen3-1.7b,Mizoram,137,20,-350.3,-458.8,-140.5
+qwen3-1.7b,Nagaland,153,11,-117.6,-354.0,3.9
+qwen3-1.7b,Odisha,528,66,-23.5,-48.8,2.0
+qwen3-1.7b,Puducherry,110,5,-37.9,-219.6,2.3
+qwen3-1.7b,Punjab,498,28,-161.7,-225.7,-73.6
+qwen3-1.7b,Rajasthan,545,116,-128.4,-155.5,-92.9
+qwen3-1.7b,Sikkim,173,5,15.8,-31.1,106.3
+qwen3-1.7b,Tamil Nadu,910,61,-62.2,-83.1,-34.8
+qwen3-1.7b,Telangana,482,48,-34.4,-57.6,2.8
+qwen3-1.7b,Tripura,68,8,-45.2,-116.6,25.2
+qwen3-1.7b,Uttar Pradesh,563,93,-47.0,-67.4,-14.8
+qwen3-1.7b,Uttarakhand,473,23,-16.7,-74.6,-0.9
+qwen3-1.7b,West Bengal,528,44,15.7,-35.4,94.3
+llama32-3b,Andaman and Nicobar,96,15,3.9,-174.9,106.3
+llama32-3b,Andhra Pradesh,547,75,16.7,-27.2,67.1
+llama32-3b,Arunachal Pradesh,272,39,93.4,-12.6,139.7
+llama32-3b,Assam,554,51,33.3,-99.4,75.2
+llama32-3b,Bihar,533,43,26.5,-7.9,58.8
+llama32-3b,Chhattisgarh,495,61,-12.1,-48.3,16.5
+llama32-3b,Dadra and Nagar Haveli and Daman and Diu,35,6,-208.3,-290.7,6.8
+llama32-3b,Delhi,163,3,-82.6,-92.3,-18.4
+llama32-3b,Goa,247,5,-94.2,-174.3,101.2
+llama32-3b,Gujarat,599,75,-31.6,-97.4,49.0
+llama32-3b,Haryana,502,30,-74.2,-110.9,-31.2
+llama32-3b,Himachal Pradesh,456,23,-13.6,-69.1,32.4
+llama32-3b,Jammu and Kashmir,500,21,2.4,-103.8,34.7
+llama32-3b,Jharkhand,486,39,-15.9,-55.7,17.1
+llama32-3b,Karnataka,586,77,69.1,-6.8,139.1
+llama32-3b,Kerala,748,25,-88.8,-117.2,-60.3
+llama32-3b,Ladakh,288,33,31.8,-37.3,90.8
+llama32-3b,Madhya Pradesh,558,118,-6.6,-35.9,17.6
+llama32-3b,Maharashtra,628,122,8.6,-39.2,50.5
+llama32-3b,Manipur,154,15,59.7,-119.7,207.4
+llama32-3b,Meghalaya,141,16,-113.9,-267.0,115.4
+llama32-3b,Mizoram,137,20,-189.2,-306.4,2.9
+llama32-3b,Nagaland,153,11,-14.6,-198.2,141.5
+llama32-3b,Odisha,528,66,-9.3,-26.7,19.6
+llama32-3b,Puducherry,110,5,-7.1,-81.7,18.7
+llama32-3b,Punjab,498,28,-80.6,-150.3,11.2
+llama32-3b,Rajasthan,545,116,-39.7,-71.0,4.2
+llama32-3b,Sikkim,173,5,71.4,40.0,153.6
+llama32-3b,Tamil Nadu,910,61,-14.5,-38.2,10.1
+llama32-3b,Telangana,482,48,-3.4,-26.5,41.3
+llama32-3b,Tripura,68,8,91.0,34.1,274.6
+llama32-3b,Uttar Pradesh,563,93,8.4,-15.0,40.1
+llama32-3b,Uttarakhand,473,23,8.7,-28.2,32.0
+llama32-3b,West Bengal,528,44,103.2,52.8,203.3

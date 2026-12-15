@@ -1,0 +1,2 @@
+# Shell scripts keep LF line endings in every checkout, so bash can run them from a Windows checkout too.
+*.sh text eol=lf

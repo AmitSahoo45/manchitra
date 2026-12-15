@@ -1,0 +1,137 @@
+06:44:10 +0s === qwen3-1.7b: unpack the code bundle (CPUs: 12)
+06:44:10 +0s === qwen3-1.7b: install packages
+06:44:10 +0s $ /usr/bin/python3 -m pip install -q -e . transformers==5.27.1 accelerate==1.16.0 bitsandbytes==0.51.0
+06:44:31 +20s ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+06:44:31 +0s datasets 5.0.1 requires huggingface-hub<2.0,>=0.25.0, but you have huggingface-hub 2.7.0 which is incompatible.
+06:44:31 +0s === qwen3-1.7b: Qwen/Qwen3-1.7B-Base at ea980cb0a6c2ae4b936e82123acc929f1cec04c1, on NVIDIA L4
+06:44:34 +0s === qwen3-1.7b: step 1 of 4, extract dev, every layer
+06:44:34 +0s $ /usr/bin/python3 -m manchitra.cli extract --model qwen3-1.7b --places results/places_main.parquet --prompt P1 --tiers all --pool dev --layers all --out data/acts
+06:44:36 +2s loading qwen3-1.7b (Qwen/Qwen3-1.7B-Base); a first run downloads the weights
+06:44:43 +6s Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+06:45:15 +33s loaded in 39 s: 28 layers
+06:45:21 +5s   64 of 5,000 prompts, 5 s
+06:45:21 +1s   512 of 5,000 prompts, 6 s
+06:45:22 +1s   1,024 of 5,000 prompts, 6 s
+06:45:22 +1s   1,536 of 5,000 prompts, 7 s
+06:45:23 +1s   2,048 of 5,000 prompts, 8 s
+06:45:24 +1s   2,560 of 5,000 prompts, 9 s
+06:45:25 +1s   3,008 of 5,000 prompts, 9 s
+06:45:25 +1s   3,520 of 5,000 prompts, 10 s
+06:45:26 +1s   4,032 of 5,000 prompts, 11 s
+06:45:27 +1s   4,544 of 5,000 prompts, 12 s
+06:45:28 +1s   5,000 of 5,000 prompts, 12 s
+06:45:31 +3s qwen3-1.7b: load 39 s, extract 16 s -> data/acts/qwen3-1.7b/P1/dev
+06:45:34 +3s === qwen3-1.7b: pack step 1: data/acts/qwen3-1.7b/P1/dev
+06:51:35 +0s === qwen3-1.7b: step 2 of 4, probe dev
+06:51:35 +0s $ /usr/bin/python3 -m manchitra.cli probe --acts data/acts/qwen3-1.7b/P1/dev --places results/places_main.parquet --out results
+06:51:36 +1s qwen3-1.7b__P1__block__dev: fitting the spelling floors on 5,000 places
+06:52:36 +60s ... still running (1 min)
+06:53:11 +35s fitted layer 0 (1 of 29): 677 km
+06:53:31 +20s fitted layer 1 (2 of 29): 617 km
+06:53:54 +23s fitted layer 2 (3 of 29): 604 km
+06:54:14 +20s fitted layer 3 (4 of 29): 607 km
+06:54:37 +22s fitted layer 4 (5 of 29): 641 km
+06:55:00 +24s fitted layer 5 (6 of 29): 623 km
+06:55:21 +21s fitted layer 6 (7 of 29): 622 km
+06:55:43 +22s fitted layer 7 (8 of 29): 625 km
+06:56:06 +24s fitted layer 8 (9 of 29): 618 km
+06:56:27 +21s fitted layer 9 (10 of 29): 606 km
+06:56:49 +22s fitted layer 10 (11 of 29): 602 km
+06:57:12 +23s fitted layer 11 (12 of 29): 600 km
+06:57:33 +21s fitted layer 12 (13 of 29): 595 km
+06:57:55 +22s fitted layer 13 (14 of 29): 601 km
+06:58:19 +24s fitted layer 14 (15 of 29): 594 km
+06:58:40 +21s fitted layer 15 (16 of 29): 598 km
+06:59:02 +22s fitted layer 16 (17 of 29): 596 km
+06:59:25 +24s fitted layer 17 (18 of 29): 597 km
+06:59:46 +21s fitted layer 18 (19 of 29): 598 km
+07:00:09 +22s fitted layer 19 (20 of 29): 586 km
+07:00:32 +23s fitted layer 20 (21 of 29): 583 km
+07:00:53 +21s fitted layer 21 (22 of 29): 571 km
+07:01:15 +22s fitted layer 22 (23 of 29): 571 km
+07:01:39 +24s fitted layer 23 (24 of 29): 573 km
+07:02:00 +21s fitted layer 24 (25 of 29): 569 km
+07:02:22 +22s fitted layer 25 (26 of 29): 569 km
+07:02:45 +24s fitted layer 26 (27 of 29): 571 km
+07:03:06 +21s fitted layer 27 (28 of 29): 573 km
+07:03:29 +23s fitted layer 28 (29 of 29): 573 km
+07:03:30 +1s qwen3-1.7b__P1__block__dev: 5,000 places, folds over 971 blocks
+07:03:30 +0s spelling floor (ridge): 577 km; centre of India: 922 km
+07:03:30 +0s | layer | median km (95% CI) | spelling floor km | gain km (95% CI) | gain share |
+07:03:30 +0s |---|---|---|---|---|
+07:03:30 +0s | 0 | 677 (651 to 707) | 577 | -100 (-121 to -83) | -17.4% |
+07:03:30 +0s | 1 | 617 (590 to 647) | 577 | -40 (-57 to -24) | -6.9% |
+07:03:30 +0s | 2 | 604 (575 to 630) | 577 | -27 (-41 to -10) | -4.7% |
+07:03:30 +0s | 3 | 607 (580 to 640) | 577 | -31 (-48 to -15) | -5.3% |
+07:03:30 +0s | 4 | 641 (610 to 672) | 577 | -64 (-81 to -47) | -11.1% |
+07:03:30 +0s | 5 | 623 (598 to 649) | 577 | -46 (-61 to -33) | -8.0% |
+07:03:30 +0s | 6 | 622 (596 to 652) | 577 | -45 (-62 to -31) | -7.8% |
+07:03:30 +0s | 7 | 625 (601 to 655) | 577 | -48 (-66 to -32) | -8.3% |
+07:03:30 +0s | 8 | 618 (593 to 644) | 577 | -42 (-57 to -26) | -7.2% |
+07:03:30 +0s | 9 | 606 (578 to 636) | 577 | -29 (-47 to -11) | -5.0% |
+07:03:30 +0s | 10 | 602 (577 to 628) | 577 | -26 (-42 to -7) | -4.4% |
+07:03:30 +0s | 11 | 600 (573 to 628) | 577 | -24 (-41 to -5) | -4.1% |
+07:03:30 +0s | 12 | 595 (574 to 625) | 577 | -19 (-36 to -5) | -3.3% |
+07:03:30 +0s | 13 | 601 (574 to 625) | 577 | -24 (-39 to -7) | -4.2% |
+07:03:30 +0s | 14 | 594 (571 to 624) | 577 | -18 (-36 to -1) | -3.1% |
+07:03:30 +0s | 15 | 598 (575 to 625) | 577 | -21 (-38 to -6) | -3.7% |
+07:03:30 +0s | 16 | 596 (574 to 622) | 577 | -19 (-36 to -4) | -3.3% |
+07:03:30 +0s | 17 | 597 (572 to 622) | 577 | -21 (-38 to -4) | -3.6% |
+07:03:30 +0s | 18 | 598 (570 to 621) | 577 | -21 (-37 to -4) | -3.7% |
+07:03:30 +0s | 19 | 586 (557 to 613) | 577 | -10 (-27 to 9) | -1.7% |
+07:03:30 +0s | 20 | 583 (561 to 609) | 577 | -6 (-23 to 9) | -1.1% |
+07:03:30 +0s | 21 | 571 (546 to 594) | 577 | 5 (-9 to 21) | 1.0% |
+07:03:30 +0s | 22 | 571 (549 to 592) | 577 | 6 (-9 to 22) | 1.0% |
+07:03:30 +0s | 23 | 573 (552 to 597) | 577 | 3 (-12 to 20) | 0.6% |
+07:03:30 +0s | 24 (chosen) | 569 (547 to 593) | 577 | 8 (-8 to 23) | 1.4% |
+07:03:30 +0s | 25 | 569 (544 to 594) | 577 | 8 (-8 to 24) | 1.3% |
+07:03:30 +0s | 26 | 571 (547 to 595) | 577 | 5 (-11 to 22) | 0.9% |
+07:03:30 +0s | 27 | 573 (549 to 597) | 577 | 3 (-12 to 18) | 0.6% |
+07:03:30 +0s | 28 | 573 (547 to 597) | 577 | 4 (-11 to 22) | 0.6% |
+07:03:53 +23s shuffled positions, layer 24: 924 km (centre of India 922 km)
+07:03:53 +0s four metros: Mumbai 609 km, New Delhi 480 km, Chennai not in these rows, Kolkata not in these rows
+07:03:53 +0s === qwen3-1.7b: pack step 2: results/layers/qwen3-1.7b__P1__block__dev.csv, results/oof/qwen3-1.7b__P1__block__dev.parquet, results/oof/qwen3-1.7b__P1__block__dev__floor-gbt.parquet, results/oof/qwen3-1.7b__P1__block__dev__floor-ridge.parquet
+07:04:27 +0s === qwen3-1.7b: step 3 of 4, extract eval, the best dev layer and its neighbours
+07:04:27 +0s $ /usr/bin/python3 -m manchitra.cli extract --model qwen3-1.7b --places results/places_main.parquet --prompt P1 --tiers all --pool eval --layers-from results/layers/qwen3-1.7b__P1__block__dev.csv --out data/acts
+07:04:28 +1s loading qwen3-1.7b (Qwen/Qwen3-1.7B-Base); a first run downloads the weights
+07:04:38 +9s loaded in 9 s: 28 layers
+07:04:40 +2s   64 of 13,802 prompts, 2 s
+07:04:41 +2s   1,408 of 13,802 prompts, 4 s
+07:04:43 +2s   2,816 of 13,802 prompts, 5 s
+07:04:45 +2s   4,160 of 13,802 prompts, 7 s
+07:04:46 +2s   5,568 of 13,802 prompts, 9 s
+07:04:48 +2s   6,912 of 13,802 prompts, 10 s
+07:04:50 +2s   8,320 of 13,802 prompts, 12 s
+07:04:51 +2s   9,664 of 13,802 prompts, 14 s
+07:04:53 +2s   11,072 of 13,802 prompts, 15 s
+07:04:55 +2s   12,480 of 13,802 prompts, 17 s
+07:04:57 +2s   13,802 of 13,802 prompts, 19 s
+07:04:58 +1s qwen3-1.7b: load 9 s, extract 20 s -> data/acts/qwen3-1.7b/P1/eval
+07:04:59 +1s === qwen3-1.7b: pack step 3: data/acts/qwen3-1.7b/P1/eval
+07:07:09 +0s === qwen3-1.7b: step 4 of 4, probe eval
+07:07:09 +0s $ /usr/bin/python3 -m manchitra.cli probe --acts data/acts/qwen3-1.7b/P1/eval --places results/places_main.parquet --out results --best-layer-from results/layers/qwen3-1.7b__P1__block__dev.csv
+07:07:10 +1s qwen3-1.7b__P1__block__eval: fitting the spelling floors on 13,802 places
+07:08:10 +60s ... still running (1 min)
+07:09:10 +60s ... still running (2 min)
+07:10:10 +60s ... still running (3 min)
+07:11:10 +60s ... still running (4 min)
+07:12:10 +60s ... still running (5 min)
+07:13:10 +60s ... still running (6 min)
+07:14:10 +60s ... still running (7 min)
+07:15:10 +60s ... still running (8 min)
+07:16:10 +60s ... still running (9 min)
+07:17:10 +60s ... still running (10 min)
+07:17:17 +7s fitted layer 23 (1 of 3): 547 km
+07:17:56 +38s fitted layer 24 (2 of 3): 544 km
+07:18:34 +38s fitted layer 25 (3 of 3): 544 km
+07:18:37 +3s qwen3-1.7b__P1__block__eval: 13,802 places, folds over 1,161 blocks
+07:18:37 +0s spelling floor (ridge): 539 km; centre of India: 874 km
+07:18:37 +0s | layer | median km (95% CI) | spelling floor km | gain km (95% CI) | gain share |
+07:18:37 +0s |---|---|---|---|---|
+07:18:37 +0s | 23 | 547 (529 to 567) | 539 | -8 (-17 to 3) | -1.5% |
+07:18:37 +0s | 24 (chosen) | 544 (527 to 562) | 539 | -5 (-13 to 5) | -0.9% |
+07:18:37 +0s | 25 | 544 (526 to 565) | 539 | -5 (-14 to 6) | -0.8% |
+07:19:12 +35s shuffled positions, layer 24: 871 km (centre of India 874 km)
+07:19:12 +0s four metros: Mumbai not in these rows, New Delhi not in these rows, Chennai 178 km, Kolkata 275 km
+07:19:12 +0s G1 check (gain share >= 15% and interval above 0): FAIL
+07:19:12 +0s === qwen3-1.7b: pack step 4: results/layers/qwen3-1.7b__P1__block__eval.csv, results/oof/qwen3-1.7b__P1__block__eval.parquet, results/oof/qwen3-1.7b__P1__block__eval__floor-gbt.parquet, results/oof/qwen3-1.7b__P1__block__eval__floor-ridge.parquet, results/gates/qwen3-1.7b__P1__block__eval.json

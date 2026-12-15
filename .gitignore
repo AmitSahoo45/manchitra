@@ -1,0 +1,38 @@
+# Data and model artefacts stay out of git (activations, raw GeoNames, caches).
+data/
+*.npy
+*.safetensors
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+build/
+dist/
+
+# The analysis pack is rebuilt from results/ (manchitra pack)
+results/pack/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Site
+site/node_modules/
+site/dist/
+# The site bundle (site/public/data) is committed so the host builds with Node alone; CI checks
+# that manchitra bundle reproduces it from the committed results.
+!site/public/data/
+release/dataset/
+
+# Local tooling and private planning notes
+.superpowers/
+.uv/
+.tools/
+docs/india-llm-map-*.md
+.env
+.env.*
+.claude/settings.local.json

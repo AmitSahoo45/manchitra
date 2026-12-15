@@ -1,0 +1,141 @@
+14:06:32 +0s === llama32-3b: unpack the code bundle (CPUs: 12)
+14:06:32 +0s === llama32-3b: install packages
+14:06:32 +0s $ /usr/bin/python3 -m pip install -q -e . transformers==5.27.1 accelerate==1.16.0 bitsandbytes==0.51.0
+14:06:52 +20s ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+14:06:52 +0s datasets 5.0.1 requires huggingface-hub<2.0,>=0.25.0, but you have huggingface-hub 2.7.0 which is incompatible.
+14:06:52 +0s === llama32-3b: meta-llama/Llama-3.2-3B at 13afe5124825b4f3751f836b40dafda64c1ed062, on NVIDIA L4
+14:07:06 +0s === llama32-3b: step 1 of 4, extract dev, every layer
+14:07:06 +0s $ /usr/bin/python3 -m manchitra.cli extract --model llama32-3b --places results/places_main.parquet --prompt P1 --tiers all --pool dev --layers all --out data/acts
+14:07:08 +2s loading llama32-3b (meta-llama/Llama-3.2-3B); a first run downloads the weights
+14:07:58 +50s loaded in 50 s: 28 layers
+14:07:58 +0s [transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+14:08:03 +5s   64 of 5,000 prompts, 5 s
+14:08:04 +1s   512 of 5,000 prompts, 6 s
+14:08:05 +1s   1,024 of 5,000 prompts, 7 s
+14:08:07 +1s   1,536 of 5,000 prompts, 9 s
+14:08:08 +1s   2,048 of 5,000 prompts, 10 s
+14:08:10 +2s   2,560 of 5,000 prompts, 12 s
+14:08:11 +1s   3,008 of 5,000 prompts, 13 s
+14:08:12 +1s   3,520 of 5,000 prompts, 14 s
+14:08:13 +1s   4,032 of 5,000 prompts, 15 s
+14:08:15 +2s   4,544 of 5,000 prompts, 17 s
+14:08:16 +1s   5,000 of 5,000 prompts, 18 s
+14:08:21 +5s llama32-3b: load 50 s, extract 23 s -> data/acts/llama32-3b/P1/dev
+14:08:23 +3s === llama32-3b: pack step 1: data/acts/llama32-3b/P1/dev
+14:17:18 +0s === llama32-3b: step 2 of 4, probe dev
+14:17:18 +0s $ /usr/bin/python3 -m manchitra.cli probe --acts data/acts/llama32-3b/P1/dev --places results/places_main.parquet --out results
+14:17:19 +1s llama32-3b__P1__block__dev: fitting the spelling floors on 5,000 places
+14:18:19 +60s ... still running (1 min)
+14:19:14 +55s fitted layer 0 (1 of 29): 684 km
+14:20:00 +46s fitted layer 1 (2 of 29): 594 km
+14:20:46 +46s fitted layer 2 (3 of 29): 612 km
+14:21:34 +47s fitted layer 3 (4 of 29): 616 km
+14:22:19 +45s fitted layer 4 (5 of 29): 601 km
+14:23:05 +46s fitted layer 5 (6 of 29): 587 km
+14:23:50 +46s fitted layer 6 (7 of 29): 567 km
+14:24:36 +45s fitted layer 7 (8 of 29): 555 km
+14:25:19 +43s fitted layer 8 (9 of 29): 544 km
+14:26:07 +48s fitted layer 9 (10 of 29): 540 km
+14:26:53 +46s fitted layer 10 (11 of 29): 538 km
+14:27:40 +46s fitted layer 11 (12 of 29): 542 km
+14:28:27 +47s fitted layer 12 (13 of 29): 537 km
+14:29:12 +46s fitted layer 13 (14 of 29): 536 km
+14:29:57 +45s fitted layer 14 (15 of 29): 533 km
+14:30:44 +46s fitted layer 15 (16 of 29): 523 km
+14:31:30 +46s fitted layer 16 (17 of 29): 507 km
+14:32:13 +43s fitted layer 17 (18 of 29): 500 km
+14:32:57 +44s fitted layer 18 (19 of 29): 490 km
+14:33:43 +45s fitted layer 19 (20 of 29): 484 km
+14:34:26 +43s fitted layer 20 (21 of 29): 482 km
+14:35:10 +44s fitted layer 21 (22 of 29): 486 km
+14:35:57 +47s fitted layer 22 (23 of 29): 486 km
+14:36:46 +49s fitted layer 23 (24 of 29): 488 km
+14:37:34 +48s fitted layer 24 (25 of 29): 486 km
+14:38:23 +49s fitted layer 25 (26 of 29): 485 km
+14:39:07 +44s fitted layer 26 (27 of 29): 483 km
+14:39:54 +47s fitted layer 27 (28 of 29): 481 km
+14:40:40 +46s fitted layer 28 (29 of 29): 487 km
+14:40:41 +1s llama32-3b__P1__block__dev: 5,000 places, folds over 971 blocks
+14:40:41 +0s spelling floor (ridge): 577 km; centre of India: 922 km
+14:40:41 +0s | layer | median km (95% CI) | spelling floor km | gain km (95% CI) | gain share |
+14:40:41 +0s |---|---|---|---|---|
+14:40:41 +0s | 0 | 684 (654 to 714) | 577 | -107 (-128 to -86) | -18.5% |
+14:40:41 +0s | 1 | 594 (569 to 625) | 577 | -17 (-34 to -2) | -2.9% |
+14:40:41 +0s | 2 | 612 (585 to 644) | 577 | -35 (-52 to -21) | -6.1% |
+14:40:41 +0s | 3 | 616 (586 to 645) | 577 | -39 (-54 to -23) | -6.8% |
+14:40:41 +0s | 4 | 601 (574 to 633) | 577 | -24 (-42 to -9) | -4.1% |
+14:40:41 +0s | 5 | 587 (565 to 613) | 577 | -10 (-26 to 3) | -1.7% |
+14:40:41 +0s | 6 | 567 (545 to 593) | 577 | 10 (-6 to 25) | 1.7% |
+14:40:41 +0s | 7 | 555 (530 to 582) | 577 | 22 (5 to 38) | 3.7% |
+14:40:41 +0s | 8 | 544 (523 to 570) | 577 | 32 (15 to 49) | 5.6% |
+14:40:41 +0s | 9 | 540 (518 to 566) | 577 | 36 (19 to 53) | 6.3% |
+14:40:41 +0s | 10 | 538 (513 to 564) | 577 | 39 (22 to 54) | 6.7% |
+14:40:41 +0s | 11 | 542 (520 to 566) | 577 | 34 (19 to 51) | 6.0% |
+14:40:41 +0s | 12 | 537 (516 to 568) | 577 | 39 (20 to 55) | 6.8% |
+14:40:41 +0s | 13 | 536 (513 to 562) | 577 | 41 (24 to 58) | 7.1% |
+14:40:41 +0s | 14 | 533 (512 to 560) | 577 | 44 (26 to 59) | 7.6% |
+14:40:41 +0s | 15 | 523 (501 to 544) | 577 | 54 (40 to 71) | 9.3% |
+14:40:41 +0s | 16 | 507 (483 to 531) | 577 | 69 (55 to 87) | 12.0% |
+14:40:41 +0s | 17 | 500 (478 to 525) | 577 | 77 (60 to 95) | 13.3% |
+14:40:41 +0s | 18 | 490 (468 to 513) | 577 | 87 (70 to 106) | 15.1% |
+14:40:41 +0s | 19 | 484 (460 to 509) | 577 | 93 (73 to 110) | 16.1% |
+14:40:41 +0s | 20 | 482 (459 to 506) | 577 | 94 (77 to 113) | 16.3% |
+14:40:41 +0s | 21 | 486 (463 to 508) | 577 | 91 (73 to 111) | 15.8% |
+14:40:41 +0s | 22 | 486 (464 to 506) | 577 | 91 (73 to 109) | 15.8% |
+14:40:41 +0s | 23 | 488 (464 to 510) | 577 | 89 (72 to 109) | 15.4% |
+14:40:41 +0s | 24 | 486 (464 to 509) | 577 | 91 (73 to 109) | 15.7% |
+14:40:41 +0s | 25 | 485 (464 to 505) | 577 | 92 (75 to 110) | 15.9% |
+14:40:41 +0s | 26 | 483 (461 to 505) | 577 | 93 (76 to 112) | 16.2% |
+14:40:41 +0s | 27 (chosen) | 481 (460 to 503) | 577 | 95 (79 to 113) | 16.5% |
+14:40:41 +0s | 28 | 487 (465 to 515) | 577 | 89 (70 to 109) | 15.5% |
+14:41:30 +49s shuffled positions, layer 27: 920 km (centre of India 922 km)
+14:41:30 +0s four metros: Mumbai 605 km, New Delhi 703 km, Chennai not in these rows, Kolkata not in these rows
+14:41:30 +0s === llama32-3b: pack step 2: results/layers/llama32-3b__P1__block__dev.csv, results/oof/llama32-3b__P1__block__dev.parquet, results/oof/llama32-3b__P1__block__dev__floor-gbt.parquet, results/oof/llama32-3b__P1__block__dev__floor-ridge.parquet
+14:41:38 +0s === llama32-3b: step 3 of 4, extract eval, the best dev layer and its neighbours
+14:41:38 +0s $ /usr/bin/python3 -m manchitra.cli extract --model llama32-3b --places results/places_main.parquet --prompt P1 --tiers all --pool eval --layers-from results/layers/llama32-3b__P1__block__dev.csv --out data/acts
+14:41:39 +1s loading llama32-3b (meta-llama/Llama-3.2-3B); a first run downloads the weights
+14:41:50 +11s loaded in 11 s: 28 layers
+14:41:50 +0s [transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+14:41:52 +2s   64 of 13,802 prompts, 2 s
+14:41:55 +3s   1,408 of 13,802 prompts, 5 s
+14:41:58 +3s   2,816 of 13,802 prompts, 8 s
+14:42:01 +3s   4,160 of 13,802 prompts, 11 s
+14:42:05 +3s   5,568 of 13,802 prompts, 14 s
+14:42:08 +3s   6,912 of 13,802 prompts, 18 s
+14:42:11 +3s   8,320 of 13,802 prompts, 21 s
+14:42:14 +3s   9,664 of 13,802 prompts, 24 s
+14:42:17 +3s   11,072 of 13,802 prompts, 27 s
+14:42:21 +4s   12,480 of 13,802 prompts, 31 s
+14:42:24 +3s   13,802 of 13,802 prompts, 34 s
+14:42:25 +2s llama32-3b: load 11 s, extract 35 s -> data/acts/llama32-3b/P1/eval
+14:42:27 +1s === llama32-3b: pack step 3: data/acts/llama32-3b/P1/eval
+14:45:06 +0s === llama32-3b: step 4 of 4, probe eval
+14:45:06 +0s $ /usr/bin/python3 -m manchitra.cli probe --acts data/acts/llama32-3b/P1/eval --places results/places_main.parquet --out results --best-layer-from results/layers/llama32-3b__P1__block__dev.csv
+14:45:07 +1s llama32-3b__P1__block__eval: fitting the spelling floors on 13,802 places
+14:46:07 +60s ... still running (1 min)
+14:47:07 +60s ... still running (2 min)
+14:48:07 +60s ... still running (3 min)
+14:49:07 +60s ... still running (4 min)
+14:50:07 +60s ... still running (5 min)
+14:51:07 +60s ... still running (6 min)
+14:52:07 +60s ... still running (7 min)
+14:53:07 +60s ... still running (8 min)
+14:54:08 +60s ... still running (9 min)
+14:55:08 +60s ... still running (10 min)
+14:55:44 +37s fitted layer 26 (1 of 3): 475 km
+14:56:44 +60s ... still running (12 min)
+14:57:03 +18s fitted layer 27 (2 of 3): 477 km
+14:58:03 +60s ... still running (13 min)
+14:58:21 +18s fitted layer 28 (3 of 3): 475 km
+14:58:24 +3s llama32-3b__P1__block__eval: 13,802 places, folds over 1,161 blocks
+14:58:24 +0s spelling floor (ridge): 539 km; centre of India: 874 km
+14:58:24 +0s | layer | median km (95% CI) | spelling floor km | gain km (95% CI) | gain share |
+14:58:24 +0s |---|---|---|---|---|
+14:58:24 +0s | 26 | 475 (456 to 494) | 539 | 65 (55 to 76) | 12.0% |
+14:58:24 +0s | 27 (chosen) | 477 (455 to 495) | 539 | 63 (54 to 77) | 11.6% |
+14:58:24 +0s | 28 | 475 (456 to 496) | 539 | 64 (54 to 76) | 11.8% |
+14:59:24 +60s ... still running (14 min)
+14:59:39 +16s shuffled positions, layer 27: 870 km (centre of India 874 km)
+14:59:39 +0s four metros: Mumbai not in these rows, New Delhi not in these rows, Chennai 288 km, Kolkata 437 km
+14:59:39 +0s G1 check (gain share >= 15% and interval above 0): FAIL
+14:59:40 +0s === llama32-3b: pack step 4: results/layers/llama32-3b__P1__block__eval.csv, results/oof/llama32-3b__P1__block__eval.parquet, results/oof/llama32-3b__P1__block__eval__floor-gbt.parquet, results/oof/llama32-3b__P1__block__eval__floor-ridge.parquet, results/gates/llama32-3b__P1__block__eval.json

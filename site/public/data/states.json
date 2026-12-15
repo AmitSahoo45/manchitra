@@ -1,0 +1,1630 @@
+{
+ "Andaman and Nicobar": {
+  "llama31-8b": {
+   "n": 96,
+   "median_km": 1984.292648,
+   "floor_median_km": 1937.273344,
+   "gain_km": -47.019304
+  },
+  "qwen3-8b": {
+   "n": 96,
+   "median_km": 1991.958139,
+   "floor_median_km": 1937.273344,
+   "gain_km": -54.684795
+  },
+  "sarvam-m": {
+   "n": 96,
+   "median_km": 1969.224949,
+   "floor_median_km": 1937.273344,
+   "gain_km": -31.951604
+  },
+  "mistral-small-24b-base": {
+   "n": 96,
+   "median_km": 1928.301617,
+   "floor_median_km": 1937.273344,
+   "gain_km": 8.971727
+  },
+  "sarvam-1": {
+   "n": 96,
+   "median_km": 2016.367549,
+   "floor_median_km": 1937.273344,
+   "gain_km": -79.094204
+  },
+  "qwen3-1.7b": {
+   "n": 96,
+   "median_km": 1945.618199,
+   "floor_median_km": 1937.273344,
+   "gain_km": -8.344855
+  },
+  "llama32-3b": {
+   "n": 96,
+   "median_km": 1933.325939,
+   "floor_median_km": 1937.273344,
+   "gain_km": 3.947406
+  }
+ },
+ "Andhra Pradesh": {
+  "llama31-8b": {
+   "n": 547,
+   "median_km": 265.184635,
+   "floor_median_km": 289.729698,
+   "gain_km": 24.545063
+  },
+  "qwen3-8b": {
+   "n": 547,
+   "median_km": 293.100327,
+   "floor_median_km": 289.729698,
+   "gain_km": -3.370629
+  },
+  "sarvam-m": {
+   "n": 547,
+   "median_km": 272.524549,
+   "floor_median_km": 289.729698,
+   "gain_km": 17.205149
+  },
+  "mistral-small-24b-base": {
+   "n": 547,
+   "median_km": 242.134054,
+   "floor_median_km": 289.729698,
+   "gain_km": 47.595644
+  },
+  "sarvam-1": {
+   "n": 547,
+   "median_km": 308.579227,
+   "floor_median_km": 289.729698,
+   "gain_km": -18.849529
+  },
+  "qwen3-1.7b": {
+   "n": 547,
+   "median_km": 311.01618,
+   "floor_median_km": 289.729698,
+   "gain_km": -21.286482
+  },
+  "llama32-3b": {
+   "n": 547,
+   "median_km": 273.048299,
+   "floor_median_km": 289.729698,
+   "gain_km": 16.681399
+  }
+ },
+ "Arunachal Pradesh": {
+  "llama31-8b": {
+   "n": 272,
+   "median_km": 938.44383,
+   "floor_median_km": 1030.268919,
+   "gain_km": 91.825089
+  },
+  "qwen3-8b": {
+   "n": 272,
+   "median_km": 1009.699272,
+   "floor_median_km": 1030.268919,
+   "gain_km": 20.569647
+  },
+  "sarvam-m": {
+   "n": 272,
+   "median_km": 909.90573,
+   "floor_median_km": 1030.268919,
+   "gain_km": 120.363189
+  },
+  "mistral-small-24b-base": {
+   "n": 272,
+   "median_km": 894.924614,
+   "floor_median_km": 1030.268919,
+   "gain_km": 135.344305
+  },
+  "sarvam-1": {
+   "n": 272,
+   "median_km": 1064.400219,
+   "floor_median_km": 1030.268919,
+   "gain_km": -34.1313
+  },
+  "qwen3-1.7b": {
+   "n": 272,
+   "median_km": 993.895326,
+   "floor_median_km": 1030.268919,
+   "gain_km": 36.373593
+  },
+  "llama32-3b": {
+   "n": 272,
+   "median_km": 936.822108,
+   "floor_median_km": 1030.268919,
+   "gain_km": 93.446811
+  }
+ },
+ "Assam": {
+  "llama31-8b": {
+   "n": 554,
+   "median_km": 763.753645,
+   "floor_median_km": 884.551269,
+   "gain_km": 120.797623
+  },
+  "qwen3-8b": {
+   "n": 554,
+   "median_km": 857.95849,
+   "floor_median_km": 884.551269,
+   "gain_km": 26.592778
+  },
+  "sarvam-m": {
+   "n": 554,
+   "median_km": 775.944055,
+   "floor_median_km": 884.551269,
+   "gain_km": 108.607213
+  },
+  "mistral-small-24b-base": {
+   "n": 554,
+   "median_km": 727.37554,
+   "floor_median_km": 884.551269,
+   "gain_km": 157.175729
+  },
+  "sarvam-1": {
+   "n": 554,
+   "median_km": 913.861415,
+   "floor_median_km": 884.551269,
+   "gain_km": -29.310146
+  },
+  "qwen3-1.7b": {
+   "n": 554,
+   "median_km": 942.134653,
+   "floor_median_km": 884.551269,
+   "gain_km": -57.583385
+  },
+  "llama32-3b": {
+   "n": 554,
+   "median_km": 851.260098,
+   "floor_median_km": 884.551269,
+   "gain_km": 33.291171
+  }
+ },
+ "Bihar": {
+  "llama31-8b": {
+   "n": 533,
+   "median_km": 456.588301,
+   "floor_median_km": 501.402645,
+   "gain_km": 44.814344
+  },
+  "qwen3-8b": {
+   "n": 533,
+   "median_km": 480.870063,
+   "floor_median_km": 501.402645,
+   "gain_km": 20.532582
+  },
+  "sarvam-m": {
+   "n": 533,
+   "median_km": 461.454729,
+   "floor_median_km": 501.402645,
+   "gain_km": 39.947917
+  },
+  "mistral-small-24b-base": {
+   "n": 533,
+   "median_km": 439.934652,
+   "floor_median_km": 501.402645,
+   "gain_km": 61.467993
+  },
+  "sarvam-1": {
+   "n": 533,
+   "median_km": 490.868533,
+   "floor_median_km": 501.402645,
+   "gain_km": 10.534113
+  },
+  "qwen3-1.7b": {
+   "n": 533,
+   "median_km": 485.242362,
+   "floor_median_km": 501.402645,
+   "gain_km": 16.160283
+  },
+  "llama32-3b": {
+   "n": 533,
+   "median_km": 474.939929,
+   "floor_median_km": 501.402645,
+   "gain_km": 26.462717
+  }
+ },
+ "Chandigarh": {
+  "llama31-8b": {
+   "n": 21,
+   "median_km": null,
+   "floor_median_km": null,
+   "gain_km": null
+  },
+  "qwen3-8b": {
+   "n": 21,
+   "median_km": null,
+   "floor_median_km": null,
+   "gain_km": null
+  },
+  "sarvam-m": {
+   "n": 21,
+   "median_km": null,
+   "floor_median_km": null,
+   "gain_km": null
+  },
+  "mistral-small-24b-base": {
+   "n": 21,
+   "median_km": null,
+   "floor_median_km": null,
+   "gain_km": null
+  },
+  "sarvam-1": {
+   "n": 21,
+   "median_km": null,
+   "floor_median_km": null,
+   "gain_km": null
+  },
+  "qwen3-1.7b": {
+   "n": 21,
+   "median_km": null,
+   "floor_median_km": null,
+   "gain_km": null
+  },
+  "llama32-3b": {
+   "n": 21,
+   "median_km": null,
+   "floor_median_km": null,
+   "gain_km": null
+  }
+ },
+ "Chhattisgarh": {
+  "llama31-8b": {
+   "n": 495,
+   "median_km": 441.639322,
+   "floor_median_km": 411.401097,
+   "gain_km": -30.238225
+  },
+  "qwen3-8b": {
+   "n": 495,
+   "median_km": 438.535549,
+   "floor_median_km": 411.401097,
+   "gain_km": -27.134452
+  },
+  "sarvam-m": {
+   "n": 495,
+   "median_km": 431.902372,
+   "floor_median_km": 411.401097,
+   "gain_km": -20.501274
+  },
+  "mistral-small-24b-base": {
+   "n": 495,
+   "median_km": 441.088338,
+   "floor_median_km": 411.401097,
+   "gain_km": -29.687241
+  },
+  "sarvam-1": {
+   "n": 495,
+   "median_km": 452.57194,
+   "floor_median_km": 411.401097,
+   "gain_km": -41.170843
+  },
+  "qwen3-1.7b": {
+   "n": 495,
+   "median_km": 424.949691,
+   "floor_median_km": 411.401097,
+   "gain_km": -13.548594
+  },
+  "llama32-3b": {
+   "n": 495,
+   "median_km": 423.542553,
+   "floor_median_km": 411.401097,
+   "gain_km": -12.141455
+  }
+ },
+ "Dadra and Nagar Haveli and Daman and Diu": {
+  "llama31-8b": {
+   "n": 35,
+   "median_km": 869.824111,
+   "floor_median_km": 683.79671,
+   "gain_km": -186.027401
+  },
+  "qwen3-8b": {
+   "n": 35,
+   "median_km": 899.798502,
+   "floor_median_km": 683.79671,
+   "gain_km": -216.001792
+  },
+  "sarvam-m": {
+   "n": 35,
+   "median_km": 830.107716,
+   "floor_median_km": 683.79671,
+   "gain_km": -146.311005
+  },
+  "mistral-small-24b-base": {
+   "n": 35,
+   "median_km": 823.011285,
+   "floor_median_km": 683.79671,
+   "gain_km": -139.214574
+  },
+  "sarvam-1": {
+   "n": 35,
+   "median_km": 925.796511,
+   "floor_median_km": 683.79671,
+   "gain_km": -241.999801
+  },
+  "qwen3-1.7b": {
+   "n": 35,
+   "median_km": 908.260498,
+   "floor_median_km": 683.79671,
+   "gain_km": -224.463788
+  },
+  "llama32-3b": {
+   "n": 35,
+   "median_km": 892.094581,
+   "floor_median_km": 683.79671,
+   "gain_km": -208.297871
+  }
+ },
+ "Delhi": {
+  "llama31-8b": {
+   "n": 163,
+   "median_km": 338.193798,
+   "floor_median_km": 310.733923,
+   "gain_km": -27.459875
+  },
+  "qwen3-8b": {
+   "n": 163,
+   "median_km": 425.576322,
+   "floor_median_km": 310.733923,
+   "gain_km": -114.8424
+  },
+  "sarvam-m": {
+   "n": 163,
+   "median_km": 397.38153,
+   "floor_median_km": 310.733923,
+   "gain_km": -86.647607
+  },
+  "mistral-small-24b-base": {
+   "n": 163,
+   "median_km": 320.33558,
+   "floor_median_km": 310.733923,
+   "gain_km": -9.601658
+  },
+  "sarvam-1": {
+   "n": 163,
+   "median_km": 465.233039,
+   "floor_median_km": 310.733923,
+   "gain_km": -154.499117
+  },
+  "qwen3-1.7b": {
+   "n": 163,
+   "median_km": 462.259088,
+   "floor_median_km": 310.733923,
+   "gain_km": -151.525166
+  },
+  "llama32-3b": {
+   "n": 163,
+   "median_km": 393.343654,
+   "floor_median_km": 310.733923,
+   "gain_km": -82.609732
+  }
+ },
+ "Goa": {
+  "llama31-8b": {
+   "n": 247,
+   "median_km": 631.036894,
+   "floor_median_km": 607.547352,
+   "gain_km": -23.489542
+  },
+  "qwen3-8b": {
+   "n": 247,
+   "median_km": 746.41205,
+   "floor_median_km": 607.547352,
+   "gain_km": -138.864698
+  },
+  "sarvam-m": {
+   "n": 247,
+   "median_km": 681.978846,
+   "floor_median_km": 607.547352,
+   "gain_km": -74.431493
+  },
+  "mistral-small-24b-base": {
+   "n": 247,
+   "median_km": 643.041917,
+   "floor_median_km": 607.547352,
+   "gain_km": -35.494564
+  },
+  "sarvam-1": {
+   "n": 247,
+   "median_km": 867.177312,
+   "floor_median_km": 607.547352,
+   "gain_km": -259.62996
+  },
+  "qwen3-1.7b": {
+   "n": 247,
+   "median_km": 812.360042,
+   "floor_median_km": 607.547352,
+   "gain_km": -204.812689
+  },
+  "llama32-3b": {
+   "n": 247,
+   "median_km": 701.735815,
+   "floor_median_km": 607.547352,
+   "gain_km": -94.188463
+  }
+ },
+ "Gujarat": {
+  "llama31-8b": {
+   "n": 599,
+   "median_km": 612.666105,
+   "floor_median_km": 606.075065,
+   "gain_km": -6.59104
+  },
+  "qwen3-8b": {
+   "n": 599,
+   "median_km": 710.852613,
+   "floor_median_km": 606.075065,
+   "gain_km": -104.777548
+  },
+  "sarvam-m": {
+   "n": 599,
+   "median_km": 624.320734,
+   "floor_median_km": 606.075065,
+   "gain_km": -18.245669
+  },
+  "mistral-small-24b-base": {
+   "n": 599,
+   "median_km": 583.260798,
+   "floor_median_km": 606.075065,
+   "gain_km": 22.814267
+  },
+  "sarvam-1": {
+   "n": 599,
+   "median_km": 718.307616,
+   "floor_median_km": 606.075065,
+   "gain_km": -112.232551
+  },
+  "qwen3-1.7b": {
+   "n": 599,
+   "median_km": 732.162763,
+   "floor_median_km": 606.075065,
+   "gain_km": -126.087698
+  },
+  "llama32-3b": {
+   "n": 599,
+   "median_km": 637.677216,
+   "floor_median_km": 606.075065,
+   "gain_km": -31.602151
+  }
+ },
+ "Haryana": {
+  "llama31-8b": {
+   "n": 502,
+   "median_km": 388.017906,
+   "floor_median_km": 322.233684,
+   "gain_km": -65.784222
+  },
+  "qwen3-8b": {
+   "n": 502,
+   "median_km": 406.851081,
+   "floor_median_km": 322.233684,
+   "gain_km": -84.617396
+  },
+  "sarvam-m": {
+   "n": 502,
+   "median_km": 389.310316,
+   "floor_median_km": 322.233684,
+   "gain_km": -67.076632
+  },
+  "mistral-small-24b-base": {
+   "n": 502,
+   "median_km": 352.827379,
+   "floor_median_km": 322.233684,
+   "gain_km": -30.593695
+  },
+  "sarvam-1": {
+   "n": 502,
+   "median_km": 446.116832,
+   "floor_median_km": 322.233684,
+   "gain_km": -123.883147
+  },
+  "qwen3-1.7b": {
+   "n": 502,
+   "median_km": 466.572597,
+   "floor_median_km": 322.233684,
+   "gain_km": -144.338912
+  },
+  "llama32-3b": {
+   "n": 502,
+   "median_km": 396.429994,
+   "floor_median_km": 322.233684,
+   "gain_km": -74.19631
+  }
+ },
+ "Himachal Pradesh": {
+  "llama31-8b": {
+   "n": 456,
+   "median_km": 620.820434,
+   "floor_median_km": 649.086528,
+   "gain_km": 28.266094
+  },
+  "qwen3-8b": {
+   "n": 456,
+   "median_km": 675.024582,
+   "floor_median_km": 649.086528,
+   "gain_km": -25.938054
+  },
+  "sarvam-m": {
+   "n": 456,
+   "median_km": 630.932318,
+   "floor_median_km": 649.086528,
+   "gain_km": 18.15421
+  },
+  "mistral-small-24b-base": {
+   "n": 456,
+   "median_km": 620.579525,
+   "floor_median_km": 649.086528,
+   "gain_km": 28.507002
+  },
+  "sarvam-1": {
+   "n": 456,
+   "median_km": 691.035256,
+   "floor_median_km": 649.086528,
+   "gain_km": -41.948729
+  },
+  "qwen3-1.7b": {
+   "n": 456,
+   "median_km": 708.038116,
+   "floor_median_km": 649.086528,
+   "gain_km": -58.951588
+  },
+  "llama32-3b": {
+   "n": 456,
+   "median_km": 662.650627,
+   "floor_median_km": 649.086528,
+   "gain_km": -13.564099
+  }
+ },
+ "Jammu and Kashmir": {
+  "llama31-8b": {
+   "n": 500,
+   "median_km": 910.034929,
+   "floor_median_km": 925.558405,
+   "gain_km": 15.523476
+  },
+  "qwen3-8b": {
+   "n": 500,
+   "median_km": 951.437877,
+   "floor_median_km": 925.558405,
+   "gain_km": -25.879471
+  },
+  "sarvam-m": {
+   "n": 500,
+   "median_km": 890.902574,
+   "floor_median_km": 925.558405,
+   "gain_km": 34.655831
+  },
+  "mistral-small-24b-base": {
+   "n": 500,
+   "median_km": 873.306327,
+   "floor_median_km": 925.558405,
+   "gain_km": 52.252079
+  },
+  "sarvam-1": {
+   "n": 500,
+   "median_km": 970.639881,
+   "floor_median_km": 925.558405,
+   "gain_km": -45.081476
+  },
+  "qwen3-1.7b": {
+   "n": 500,
+   "median_km": 985.391528,
+   "floor_median_km": 925.558405,
+   "gain_km": -59.833123
+  },
+  "llama32-3b": {
+   "n": 500,
+   "median_km": 923.133196,
+   "floor_median_km": 925.558405,
+   "gain_km": 2.42521
+  }
+ },
+ "Jharkhand": {
+  "llama31-8b": {
+   "n": 486,
+   "median_km": 416.715667,
+   "floor_median_km": 426.56633,
+   "gain_km": 9.850662
+  },
+  "qwen3-8b": {
+   "n": 486,
+   "median_km": 445.773467,
+   "floor_median_km": 426.56633,
+   "gain_km": -19.207137
+  },
+  "sarvam-m": {
+   "n": 486,
+   "median_km": 434.34178,
+   "floor_median_km": 426.56633,
+   "gain_km": -7.775451
+  },
+  "mistral-small-24b-base": {
+   "n": 486,
+   "median_km": 426.403079,
+   "floor_median_km": 426.56633,
+   "gain_km": 0.16325
+  },
+  "sarvam-1": {
+   "n": 486,
+   "median_km": 443.366559,
+   "floor_median_km": 426.56633,
+   "gain_km": -16.800229
+  },
+  "qwen3-1.7b": {
+   "n": 486,
+   "median_km": 457.10094,
+   "floor_median_km": 426.56633,
+   "gain_km": -30.53461
+  },
+  "llama32-3b": {
+   "n": 486,
+   "median_km": 442.509598,
+   "floor_median_km": 426.56633,
+   "gain_km": -15.943268
+  }
+ },
+ "Karnataka": {
+  "llama31-8b": {
+   "n": 586,
+   "median_km": 333.198592,
+   "floor_median_km": 421.316378,
+   "gain_km": 88.117786
+  },
+  "qwen3-8b": {
+   "n": 586,
+   "median_km": 398.03346,
+   "floor_median_km": 421.316378,
+   "gain_km": 23.282918
+  },
+  "sarvam-m": {
+   "n": 586,
+   "median_km": 417.731297,
+   "floor_median_km": 421.316378,
+   "gain_km": 3.585081
+  },
+  "mistral-small-24b-base": {
+   "n": 586,
+   "median_km": 328.635395,
+   "floor_median_km": 421.316378,
+   "gain_km": 92.680983
+  },
+  "sarvam-1": {
+   "n": 586,
+   "median_km": 553.679276,
+   "floor_median_km": 421.316378,
+   "gain_km": -132.362898
+  },
+  "qwen3-1.7b": {
+   "n": 586,
+   "median_km": 628.505052,
+   "floor_median_km": 421.316378,
+   "gain_km": -207.188673
+  },
+  "llama32-3b": {
+   "n": 586,
+   "median_km": 352.225645,
+   "floor_median_km": 421.316378,
+   "gain_km": 69.090734
+  }
+ },
+ "Kerala": {
+  "llama31-8b": {
+   "n": 748,
+   "median_km": 298.836024,
+   "floor_median_km": 244.790037,
+   "gain_km": -54.045987
+  },
+  "qwen3-8b": {
+   "n": 748,
+   "median_km": 338.051441,
+   "floor_median_km": 244.790037,
+   "gain_km": -93.261404
+  },
+  "sarvam-m": {
+   "n": 748,
+   "median_km": 341.770087,
+   "floor_median_km": 244.790037,
+   "gain_km": -96.98005
+  },
+  "mistral-small-24b-base": {
+   "n": 748,
+   "median_km": 300.460032,
+   "floor_median_km": 244.790037,
+   "gain_km": -55.669995
+  },
+  "sarvam-1": {
+   "n": 748,
+   "median_km": 384.350024,
+   "floor_median_km": 244.790037,
+   "gain_km": -139.559987
+  },
+  "qwen3-1.7b": {
+   "n": 748,
+   "median_km": 420.682987,
+   "floor_median_km": 244.790037,
+   "gain_km": -175.89295
+  },
+  "llama32-3b": {
+   "n": 748,
+   "median_km": 333.633171,
+   "floor_median_km": 244.790037,
+   "gain_km": -88.843134
+  }
+ },
+ "Ladakh": {
+  "llama31-8b": {
+   "n": 288,
+   "median_km": 988.463421,
+   "floor_median_km": 1086.682103,
+   "gain_km": 98.218681
+  },
+  "qwen3-8b": {
+   "n": 288,
+   "median_km": 1012.119159,
+   "floor_median_km": 1086.682103,
+   "gain_km": 74.562944
+  },
+  "sarvam-m": {
+   "n": 288,
+   "median_km": 972.060892,
+   "floor_median_km": 1086.682103,
+   "gain_km": 114.62121
+  },
+  "mistral-small-24b-base": {
+   "n": 288,
+   "median_km": 952.501209,
+   "floor_median_km": 1086.682103,
+   "gain_km": 134.180893
+  },
+  "sarvam-1": {
+   "n": 288,
+   "median_km": 1077.434922,
+   "floor_median_km": 1086.682103,
+   "gain_km": 9.247181
+  },
+  "qwen3-1.7b": {
+   "n": 288,
+   "median_km": 1083.230059,
+   "floor_median_km": 1086.682103,
+   "gain_km": 3.452043
+  },
+  "llama32-3b": {
+   "n": 288,
+   "median_km": 1054.894462,
+   "floor_median_km": 1086.682103,
+   "gain_km": 31.787641
+  }
+ },
+ "Lakshadweep": {
+  "llama31-8b": {
+   "n": 8,
+   "median_km": null,
+   "floor_median_km": null,
+   "gain_km": null
+  },
+  "qwen3-8b": {
+   "n": 8,
+   "median_km": null,
+   "floor_median_km": null,
+   "gain_km": null
+  },
+  "sarvam-m": {
+   "n": 8,
+   "median_km": null,
+   "floor_median_km": null,
+   "gain_km": null
+  },
+  "mistral-small-24b-base": {
+   "n": 8,
+   "median_km": null,
+   "floor_median_km": null,
+   "gain_km": null
+  },
+  "sarvam-1": {
+   "n": 8,
+   "median_km": null,
+   "floor_median_km": null,
+   "gain_km": null
+  },
+  "qwen3-1.7b": {
+   "n": 8,
+   "median_km": null,
+   "floor_median_km": null,
+   "gain_km": null
+  },
+  "llama32-3b": {
+   "n": 8,
+   "median_km": null,
+   "floor_median_km": null,
+   "gain_km": null
+  }
+ },
+ "Madhya Pradesh": {
+  "llama31-8b": {
+   "n": 558,
+   "median_km": 388.72652,
+   "floor_median_km": 372.336946,
+   "gain_km": -16.389574
+  },
+  "qwen3-8b": {
+   "n": 558,
+   "median_km": 397.790929,
+   "floor_median_km": 372.336946,
+   "gain_km": -25.453983
+  },
+  "sarvam-m": {
+   "n": 558,
+   "median_km": 390.543769,
+   "floor_median_km": 372.336946,
+   "gain_km": -18.206823
+  },
+  "mistral-small-24b-base": {
+   "n": 558,
+   "median_km": 360.352443,
+   "floor_median_km": 372.336946,
+   "gain_km": 11.984503
+  },
+  "sarvam-1": {
+   "n": 558,
+   "median_km": 411.866101,
+   "floor_median_km": 372.336946,
+   "gain_km": -39.529155
+  },
+  "qwen3-1.7b": {
+   "n": 558,
+   "median_km": 387.361958,
+   "floor_median_km": 372.336946,
+   "gain_km": -15.025012
+  },
+  "llama32-3b": {
+   "n": 558,
+   "median_km": 378.920622,
+   "floor_median_km": 372.336946,
+   "gain_km": -6.583676
+  }
+ },
+ "Maharashtra": {
+  "llama31-8b": {
+   "n": 628,
+   "median_km": 458.200927,
+   "floor_median_km": 506.063052,
+   "gain_km": 47.862125
+  },
+  "qwen3-8b": {
+   "n": 628,
+   "median_km": 510.66248,
+   "floor_median_km": 506.063052,
+   "gain_km": -4.599428
+  },
+  "sarvam-m": {
+   "n": 628,
+   "median_km": 512.471167,
+   "floor_median_km": 506.063052,
+   "gain_km": -6.408116
+  },
+  "mistral-small-24b-base": {
+   "n": 628,
+   "median_km": 437.818159,
+   "floor_median_km": 506.063052,
+   "gain_km": 68.244893
+  },
+  "sarvam-1": {
+   "n": 628,
+   "median_km": 518.902235,
+   "floor_median_km": 506.063052,
+   "gain_km": -12.839184
+  },
+  "qwen3-1.7b": {
+   "n": 628,
+   "median_km": 546.511567,
+   "floor_median_km": 506.063052,
+   "gain_km": -40.448516
+  },
+  "llama32-3b": {
+   "n": 628,
+   "median_km": 497.432399,
+   "floor_median_km": 506.063052,
+   "gain_km": 8.630653
+  }
+ },
+ "Manipur": {
+  "llama31-8b": {
+   "n": 154,
+   "median_km": 604.69395,
+   "floor_median_km": 752.046544,
+   "gain_km": 147.352594
+  },
+  "qwen3-8b": {
+   "n": 154,
+   "median_km": 718.721891,
+   "floor_median_km": 752.046544,
+   "gain_km": 33.324653
+  },
+  "sarvam-m": {
+   "n": 154,
+   "median_km": 669.18885,
+   "floor_median_km": 752.046544,
+   "gain_km": 82.857694
+  },
+  "mistral-small-24b-base": {
+   "n": 154,
+   "median_km": 569.569302,
+   "floor_median_km": 752.046544,
+   "gain_km": 182.477242
+  },
+  "sarvam-1": {
+   "n": 154,
+   "median_km": 793.323315,
+   "floor_median_km": 752.046544,
+   "gain_km": -41.276772
+  },
+  "qwen3-1.7b": {
+   "n": 154,
+   "median_km": 854.281368,
+   "floor_median_km": 752.046544,
+   "gain_km": -102.234824
+  },
+  "llama32-3b": {
+   "n": 154,
+   "median_km": 692.369798,
+   "floor_median_km": 752.046544,
+   "gain_km": 59.676745
+  }
+ },
+ "Meghalaya": {
+  "llama31-8b": {
+   "n": 141,
+   "median_km": 534.353588,
+   "floor_median_km": 462.362836,
+   "gain_km": -71.990752
+  },
+  "qwen3-8b": {
+   "n": 141,
+   "median_km": 613.244568,
+   "floor_median_km": 462.362836,
+   "gain_km": -150.881732
+  },
+  "sarvam-m": {
+   "n": 141,
+   "median_km": 580.778257,
+   "floor_median_km": 462.362836,
+   "gain_km": -118.415422
+  },
+  "mistral-small-24b-base": {
+   "n": 141,
+   "median_km": 394.20809,
+   "floor_median_km": 462.362836,
+   "gain_km": 68.154745
+  },
+  "sarvam-1": {
+   "n": 141,
+   "median_km": 676.267352,
+   "floor_median_km": 462.362836,
+   "gain_km": -213.904517
+  },
+  "qwen3-1.7b": {
+   "n": 141,
+   "median_km": 738.908188,
+   "floor_median_km": 462.362836,
+   "gain_km": -276.545352
+  },
+  "llama32-3b": {
+   "n": 141,
+   "median_km": 576.290696,
+   "floor_median_km": 462.362836,
+   "gain_km": -113.92786
+  }
+ },
+ "Mizoram": {
+  "llama31-8b": {
+   "n": 137,
+   "median_km": 582.91097,
+   "floor_median_km": 412.057655,
+   "gain_km": -170.853315
+  },
+  "qwen3-8b": {
+   "n": 137,
+   "median_km": 634.889354,
+   "floor_median_km": 412.057655,
+   "gain_km": -222.831699
+  },
+  "sarvam-m": {
+   "n": 137,
+   "median_km": 524.339729,
+   "floor_median_km": 412.057655,
+   "gain_km": -112.282074
+  },
+  "mistral-small-24b-base": {
+   "n": 137,
+   "median_km": 458.312497,
+   "floor_median_km": 412.057655,
+   "gain_km": -46.254842
+  },
+  "sarvam-1": {
+   "n": 137,
+   "median_km": 792.629095,
+   "floor_median_km": 412.057655,
+   "gain_km": -380.571439
+  },
+  "qwen3-1.7b": {
+   "n": 137,
+   "median_km": 762.319474,
+   "floor_median_km": 412.057655,
+   "gain_km": -350.261819
+  },
+  "llama32-3b": {
+   "n": 137,
+   "median_km": 601.23737,
+   "floor_median_km": 412.057655,
+   "gain_km": -189.179715
+  }
+ },
+ "Nagaland": {
+  "llama31-8b": {
+   "n": 153,
+   "median_km": 833.838559,
+   "floor_median_km": 932.851805,
+   "gain_km": 99.013246
+  },
+  "qwen3-8b": {
+   "n": 153,
+   "median_km": 1005.224869,
+   "floor_median_km": 932.851805,
+   "gain_km": -72.373064
+  },
+  "sarvam-m": {
+   "n": 153,
+   "median_km": 855.136019,
+   "floor_median_km": 932.851805,
+   "gain_km": 77.715786
+  },
+  "mistral-small-24b-base": {
+   "n": 153,
+   "median_km": 837.649629,
+   "floor_median_km": 932.851805,
+   "gain_km": 95.202175
+  },
+  "sarvam-1": {
+   "n": 153,
+   "median_km": 1009.417739,
+   "floor_median_km": 932.851805,
+   "gain_km": -76.565935
+  },
+  "qwen3-1.7b": {
+   "n": 153,
+   "median_km": 1050.480195,
+   "floor_median_km": 932.851805,
+   "gain_km": -117.62839
+  },
+  "llama32-3b": {
+   "n": 153,
+   "median_km": 947.415311,
+   "floor_median_km": 932.851805,
+   "gain_km": -14.563506
+  }
+ },
+ "Odisha": {
+  "llama31-8b": {
+   "n": 528,
+   "median_km": 412.760168,
+   "floor_median_km": 444.863222,
+   "gain_km": 32.103054
+  },
+  "qwen3-8b": {
+   "n": 528,
+   "median_km": 458.879074,
+   "floor_median_km": 444.863222,
+   "gain_km": -14.015852
+  },
+  "sarvam-m": {
+   "n": 528,
+   "median_km": 410.993461,
+   "floor_median_km": 444.863222,
+   "gain_km": 33.869761
+  },
+  "mistral-small-24b-base": {
+   "n": 528,
+   "median_km": 381.154109,
+   "floor_median_km": 444.863222,
+   "gain_km": 63.709113
+  },
+  "sarvam-1": {
+   "n": 528,
+   "median_km": 445.715179,
+   "floor_median_km": 444.863222,
+   "gain_km": -0.851957
+  },
+  "qwen3-1.7b": {
+   "n": 528,
+   "median_km": 468.372451,
+   "floor_median_km": 444.863222,
+   "gain_km": -23.509229
+  },
+  "llama32-3b": {
+   "n": 528,
+   "median_km": 454.11351,
+   "floor_median_km": 444.863222,
+   "gain_km": -9.250288
+  }
+ },
+ "Puducherry": {
+  "llama31-8b": {
+   "n": 110,
+   "median_km": 213.402691,
+   "floor_median_km": 240.926207,
+   "gain_km": 27.523516
+  },
+  "qwen3-8b": {
+   "n": 110,
+   "median_km": 296.408702,
+   "floor_median_km": 240.926207,
+   "gain_km": -55.482495
+  },
+  "sarvam-m": {
+   "n": 110,
+   "median_km": 245.91878,
+   "floor_median_km": 240.926207,
+   "gain_km": -4.992573
+  },
+  "mistral-small-24b-base": {
+   "n": 110,
+   "median_km": 224.58745,
+   "floor_median_km": 240.926207,
+   "gain_km": 16.338757
+  },
+  "sarvam-1": {
+   "n": 110,
+   "median_km": 274.222452,
+   "floor_median_km": 240.926207,
+   "gain_km": -33.296245
+  },
+  "qwen3-1.7b": {
+   "n": 110,
+   "median_km": 278.783627,
+   "floor_median_km": 240.926207,
+   "gain_km": -37.85742
+  },
+  "llama32-3b": {
+   "n": 110,
+   "median_km": 248.058788,
+   "floor_median_km": 240.926207,
+   "gain_km": -7.132581
+  }
+ },
+ "Punjab": {
+  "llama31-8b": {
+   "n": 498,
+   "median_km": 501.713829,
+   "floor_median_km": 449.359558,
+   "gain_km": -52.354271
+  },
+  "qwen3-8b": {
+   "n": 498,
+   "median_km": 555.976811,
+   "floor_median_km": 449.359558,
+   "gain_km": -106.617253
+  },
+  "sarvam-m": {
+   "n": 498,
+   "median_km": 526.790675,
+   "floor_median_km": 449.359558,
+   "gain_km": -77.431117
+  },
+  "mistral-small-24b-base": {
+   "n": 498,
+   "median_km": 459.253446,
+   "floor_median_km": 449.359558,
+   "gain_km": -9.893888
+  },
+  "sarvam-1": {
+   "n": 498,
+   "median_km": 622.711322,
+   "floor_median_km": 449.359558,
+   "gain_km": -173.351764
+  },
+  "qwen3-1.7b": {
+   "n": 498,
+   "median_km": 611.027709,
+   "floor_median_km": 449.359558,
+   "gain_km": -161.668151
+  },
+  "llama32-3b": {
+   "n": 498,
+   "median_km": 529.972051,
+   "floor_median_km": 449.359558,
+   "gain_km": -80.612493
+  }
+ },
+ "Rajasthan": {
+  "llama31-8b": {
+   "n": 545,
+   "median_km": 437.855869,
+   "floor_median_km": 411.482411,
+   "gain_km": -26.373457
+  },
+  "qwen3-8b": {
+   "n": 545,
+   "median_km": 475.802257,
+   "floor_median_km": 411.482411,
+   "gain_km": -64.319846
+  },
+  "sarvam-m": {
+   "n": 545,
+   "median_km": 476.605499,
+   "floor_median_km": 411.482411,
+   "gain_km": -65.123088
+  },
+  "mistral-small-24b-base": {
+   "n": 545,
+   "median_km": 418.716636,
+   "floor_median_km": 411.482411,
+   "gain_km": -7.234224
+  },
+  "sarvam-1": {
+   "n": 545,
+   "median_km": 497.660458,
+   "floor_median_km": 411.482411,
+   "gain_km": -86.178047
+  },
+  "qwen3-1.7b": {
+   "n": 545,
+   "median_km": 539.836632,
+   "floor_median_km": 411.482411,
+   "gain_km": -128.354221
+  },
+  "llama32-3b": {
+   "n": 545,
+   "median_km": 451.159125,
+   "floor_median_km": 411.482411,
+   "gain_km": -39.676714
+  }
+ },
+ "Sikkim": {
+  "llama31-8b": {
+   "n": 173,
+   "median_km": 469.847237,
+   "floor_median_km": 551.98903,
+   "gain_km": 82.141793
+  },
+  "qwen3-8b": {
+   "n": 173,
+   "median_km": 479.265836,
+   "floor_median_km": 551.98903,
+   "gain_km": 72.723194
+  },
+  "sarvam-m": {
+   "n": 173,
+   "median_km": 480.199649,
+   "floor_median_km": 551.98903,
+   "gain_km": 71.789381
+  },
+  "mistral-small-24b-base": {
+   "n": 173,
+   "median_km": 424.454615,
+   "floor_median_km": 551.98903,
+   "gain_km": 127.534415
+  },
+  "sarvam-1": {
+   "n": 173,
+   "median_km": 503.271336,
+   "floor_median_km": 551.98903,
+   "gain_km": 48.717694
+  },
+  "qwen3-1.7b": {
+   "n": 173,
+   "median_km": 536.206695,
+   "floor_median_km": 551.98903,
+   "gain_km": 15.782335
+  },
+  "llama32-3b": {
+   "n": 173,
+   "median_km": 480.619691,
+   "floor_median_km": 551.98903,
+   "gain_km": 71.369339
+  }
+ },
+ "Tamil Nadu": {
+  "llama31-8b": {
+   "n": 910,
+   "median_km": 228.833375,
+   "floor_median_km": 230.218104,
+   "gain_km": 1.384729
+  },
+  "qwen3-8b": {
+   "n": 910,
+   "median_km": 264.29376,
+   "floor_median_km": 230.218104,
+   "gain_km": -34.075656
+  },
+  "sarvam-m": {
+   "n": 910,
+   "median_km": 264.300626,
+   "floor_median_km": 230.218104,
+   "gain_km": -34.082522
+  },
+  "mistral-small-24b-base": {
+   "n": 910,
+   "median_km": 219.238963,
+   "floor_median_km": 230.218104,
+   "gain_km": 10.979141
+  },
+  "sarvam-1": {
+   "n": 910,
+   "median_km": 296.687168,
+   "floor_median_km": 230.218104,
+   "gain_km": -66.469064
+  },
+  "qwen3-1.7b": {
+   "n": 910,
+   "median_km": 292.431816,
+   "floor_median_km": 230.218104,
+   "gain_km": -62.213712
+  },
+  "llama32-3b": {
+   "n": 910,
+   "median_km": 244.683794,
+   "floor_median_km": 230.218104,
+   "gain_km": -14.46569
+  }
+ },
+ "Telangana": {
+  "llama31-8b": {
+   "n": 482,
+   "median_km": 278.964882,
+   "floor_median_km": 292.586702,
+   "gain_km": 13.62182
+  },
+  "qwen3-8b": {
+   "n": 482,
+   "median_km": 332.02311,
+   "floor_median_km": 292.586702,
+   "gain_km": -39.436408
+  },
+  "sarvam-m": {
+   "n": 482,
+   "median_km": 283.031336,
+   "floor_median_km": 292.586702,
+   "gain_km": 9.555365
+  },
+  "mistral-small-24b-base": {
+   "n": 482,
+   "median_km": 270.169257,
+   "floor_median_km": 292.586702,
+   "gain_km": 22.417445
+  },
+  "sarvam-1": {
+   "n": 482,
+   "median_km": 373.963777,
+   "floor_median_km": 292.586702,
+   "gain_km": -81.377075
+  },
+  "qwen3-1.7b": {
+   "n": 482,
+   "median_km": 326.947,
+   "floor_median_km": 292.586702,
+   "gain_km": -34.360298
+  },
+  "llama32-3b": {
+   "n": 482,
+   "median_km": 295.974659,
+   "floor_median_km": 292.586702,
+   "gain_km": -3.387957
+  }
+ },
+ "Tripura": {
+  "llama31-8b": {
+   "n": 68,
+   "median_km": 640.978141,
+   "floor_median_km": 804.564495,
+   "gain_km": 163.586354
+  },
+  "qwen3-8b": {
+   "n": 68,
+   "median_km": 745.511711,
+   "floor_median_km": 804.564495,
+   "gain_km": 59.052784
+  },
+  "sarvam-m": {
+   "n": 68,
+   "median_km": 726.237632,
+   "floor_median_km": 804.564495,
+   "gain_km": 78.326863
+  },
+  "mistral-small-24b-base": {
+   "n": 68,
+   "median_km": 563.650862,
+   "floor_median_km": 804.564495,
+   "gain_km": 240.913632
+  },
+  "sarvam-1": {
+   "n": 68,
+   "median_km": 796.308497,
+   "floor_median_km": 804.564495,
+   "gain_km": 8.255998
+  },
+  "qwen3-1.7b": {
+   "n": 68,
+   "median_km": 849.787128,
+   "floor_median_km": 804.564495,
+   "gain_km": -45.222634
+  },
+  "llama32-3b": {
+   "n": 68,
+   "median_km": 713.577502,
+   "floor_median_km": 804.564495,
+   "gain_km": 90.986993
+  }
+ },
+ "Unknown": {
+  "llama31-8b": {
+   "n": 17,
+   "median_km": null,
+   "floor_median_km": null,
+   "gain_km": null
+  },
+  "qwen3-8b": {
+   "n": 17,
+   "median_km": null,
+   "floor_median_km": null,
+   "gain_km": null
+  },
+  "sarvam-m": {
+   "n": 17,
+   "median_km": null,
+   "floor_median_km": null,
+   "gain_km": null
+  },
+  "mistral-small-24b-base": {
+   "n": 17,
+   "median_km": null,
+   "floor_median_km": null,
+   "gain_km": null
+  },
+  "sarvam-1": {
+   "n": 17,
+   "median_km": null,
+   "floor_median_km": null,
+   "gain_km": null
+  },
+  "qwen3-1.7b": {
+   "n": 17,
+   "median_km": null,
+   "floor_median_km": null,
+   "gain_km": null
+  },
+  "llama32-3b": {
+   "n": 17,
+   "median_km": null,
+   "floor_median_km": null,
+   "gain_km": null
+  }
+ },
+ "Uttar Pradesh": {
+  "llama31-8b": {
+   "n": 563,
+   "median_km": 310.29652,
+   "floor_median_km": 311.60514,
+   "gain_km": 1.308621
+  },
+  "qwen3-8b": {
+   "n": 563,
+   "median_km": 325.389672,
+   "floor_median_km": 311.60514,
+   "gain_km": -13.784532
+  },
+  "sarvam-m": {
+   "n": 563,
+   "median_km": 333.62878,
+   "floor_median_km": 311.60514,
+   "gain_km": -22.023639
+  },
+  "mistral-small-24b-base": {
+   "n": 563,
+   "median_km": 288.612716,
+   "floor_median_km": 311.60514,
+   "gain_km": 22.992424
+  },
+  "sarvam-1": {
+   "n": 563,
+   "median_km": 336.151076,
+   "floor_median_km": 311.60514,
+   "gain_km": -24.545936
+  },
+  "qwen3-1.7b": {
+   "n": 563,
+   "median_km": 358.644124,
+   "floor_median_km": 311.60514,
+   "gain_km": -47.038984
+  },
+  "llama32-3b": {
+   "n": 563,
+   "median_km": 303.243015,
+   "floor_median_km": 311.60514,
+   "gain_km": 8.362125
+  }
+ },
+ "Uttarakhand": {
+  "llama31-8b": {
+   "n": 473,
+   "median_km": 481.654641,
+   "floor_median_km": 502.773652,
+   "gain_km": 21.11901
+  },
+  "qwen3-8b": {
+   "n": 473,
+   "median_km": 510.738671,
+   "floor_median_km": 502.773652,
+   "gain_km": -7.96502
+  },
+  "sarvam-m": {
+   "n": 473,
+   "median_km": 487.507361,
+   "floor_median_km": 502.773652,
+   "gain_km": 15.266291
+  },
+  "mistral-small-24b-base": {
+   "n": 473,
+   "median_km": 478.526825,
+   "floor_median_km": 502.773652,
+   "gain_km": 24.246826
+  },
+  "sarvam-1": {
+   "n": 473,
+   "median_km": 528.999615,
+   "floor_median_km": 502.773652,
+   "gain_km": -26.225963
+  },
+  "qwen3-1.7b": {
+   "n": 473,
+   "median_km": 519.495131,
+   "floor_median_km": 502.773652,
+   "gain_km": -16.72148
+  },
+  "llama32-3b": {
+   "n": 473,
+   "median_km": 494.03135,
+   "floor_median_km": 502.773652,
+   "gain_km": 8.742301
+  }
+ },
+ "West Bengal": {
+  "llama31-8b": {
+   "n": 528,
+   "median_km": 516.67503,
+   "floor_median_km": 682.797264,
+   "gain_km": 166.122234
+  },
+  "qwen3-8b": {
+   "n": 528,
+   "median_km": 581.344716,
+   "floor_median_km": 682.797264,
+   "gain_km": 101.452548
+  },
+  "sarvam-m": {
+   "n": 528,
+   "median_km": 581.130928,
+   "floor_median_km": 682.797264,
+   "gain_km": 101.666336
+  },
+  "mistral-small-24b-base": {
+   "n": 528,
+   "median_km": 498.88229,
+   "floor_median_km": 682.797264,
+   "gain_km": 183.914974
+  },
+  "sarvam-1": {
+   "n": 528,
+   "median_km": 619.490701,
+   "floor_median_km": 682.797264,
+   "gain_km": 63.306564
+  },
+  "qwen3-1.7b": {
+   "n": 528,
+   "median_km": 667.070913,
+   "floor_median_km": 682.797264,
+   "gain_km": 15.726352
+  },
+  "llama32-3b": {
+   "n": 528,
+   "median_km": 579.610939,
+   "floor_median_km": 682.797264,
+   "gain_km": 103.186326
+  }
+ }
+}

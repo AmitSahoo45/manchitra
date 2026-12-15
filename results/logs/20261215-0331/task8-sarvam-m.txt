@@ -1,0 +1,185 @@
+03:31:41 +0s === sarvam-m: unpack the code bundle (CPUs: 12)
+03:31:41 +0s === sarvam-m: install packages
+03:31:41 +0s $ /usr/bin/python3 -m pip install -q -e . transformers==5.27.1 accelerate==1.16.0 bitsandbytes==0.51.0
+03:32:01 +20s ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+03:32:01 +0s datasets 5.0.1 requires huggingface-hub<2.0,>=0.25.0, but you have huggingface-hub 2.7.0 which is incompatible.
+03:32:01 +0s === sarvam-m: sarvamai/sarvam-m at 01534a53c46f2788e392dbb3d994e0fa8f04d3fd, on NVIDIA L4
+03:32:16 +0s === sarvam-m: step 1 of 4, extract dev, every layer
+03:32:16 +0s $ /usr/bin/python3 -m manchitra.cli extract --model sarvam-m --places results/places_main.parquet --prompt P1 --tiers all --pool dev --layers all --out data/acts
+03:32:18 +2s loading sarvam-m (sarvamai/sarvam-m); a first run downloads the weights
+03:32:24 +6s Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+03:32:26 +2s [transformers] `tokenizer_class` is `LlamaTokenizerFast` but `tokenizer.json` is ByteLevel; loading `TokenizersBackend`. Set `tokenizer_class` to `TokenizersBackend` in `tokenizer_config.json`.
+03:32:29 +3s [transformers] The tokenizer you are loading from 'sarvamai/sarvam-m' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+03:33:29 +60s ... still running (1 min)
+03:34:29 +60s ... still running (2 min)
+03:35:29 +60s ... still running (3 min)
+03:36:29 +60s ... still running (4 min)
+03:37:05 +36s [transformers] The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+03:37:05 +0s loaded in 287 s: 40 layers
+03:37:11 +7s   64 of 5,000 prompts, 7 s
+03:37:20 +8s   512 of 5,000 prompts, 15 s
+03:37:29 +10s   1,024 of 5,000 prompts, 25 s
+03:37:40 +10s   1,536 of 5,000 prompts, 35 s
+03:37:50 +10s   2,048 of 5,000 prompts, 45 s
+03:38:03 +13s   2,560 of 5,000 prompts, 58 s
+03:38:12 +9s   3,008 of 5,000 prompts, 67 s
+03:38:23 +11s   3,520 of 5,000 prompts, 78 s
+03:38:33 +11s   4,032 of 5,000 prompts, 89 s
+03:38:47 +13s   4,544 of 5,000 prompts, 102 s
+03:38:56 +10s   5,000 of 5,000 prompts, 112 s
+03:39:08 +12s sarvam-m: load 287 s, extract 124 s -> data/acts/sarvam-m/P1/dev
+03:39:12 +3s === sarvam-m: pack step 1: data/acts/sarvam-m/P1/dev
+03:58:42 +0s === sarvam-m: step 2 of 4, probe dev
+03:58:42 +0s $ /usr/bin/python3 -m manchitra.cli probe --acts data/acts/sarvam-m/P1/dev --places results/places_main.parquet --out results
+03:58:44 +2s sarvam-m__P1__block__dev: fitting the spelling floors on 5,000 places
+03:59:44 +60s ... still running (1 min)
+04:00:33 +49s fitted layer 0 (1 of 41): 670 km
+04:01:12 +39s fitted layer 1 (2 of 41): 603 km
+04:01:56 +43s fitted layer 2 (3 of 41): 601 km
+04:02:38 +43s fitted layer 3 (4 of 41): 594 km
+04:03:20 +42s fitted layer 4 (5 of 41): 584 km
+04:04:03 +42s fitted layer 5 (6 of 41): 568 km
+04:04:44 +42s fitted layer 6 (7 of 41): 558 km
+04:05:26 +42s fitted layer 7 (8 of 41): 556 km
+04:06:09 +42s fitted layer 8 (9 of 41): 537 km
+04:06:50 +41s fitted layer 9 (10 of 41): 533 km
+04:07:32 +42s fitted layer 10 (11 of 41): 523 km
+04:08:14 +42s fitted layer 11 (12 of 41): 520 km
+04:08:55 +41s fitted layer 12 (13 of 41): 513 km
+04:09:39 +43s fitted layer 13 (14 of 41): 511 km
+04:10:22 +43s fitted layer 14 (15 of 41): 511 km
+04:11:04 +42s fitted layer 15 (16 of 41): 510 km
+04:11:48 +44s fitted layer 16 (17 of 41): 513 km
+04:12:32 +43s fitted layer 17 (18 of 41): 510 km
+04:13:14 +43s fitted layer 18 (19 of 41): 511 km
+04:13:59 +44s fitted layer 19 (20 of 41): 508 km
+04:14:42 +43s fitted layer 20 (21 of 41): 509 km
+04:15:25 +42s fitted layer 21 (22 of 41): 507 km
+04:16:10 +46s fitted layer 22 (23 of 41): 502 km
+04:16:54 +44s fitted layer 23 (24 of 41): 500 km
+04:17:37 +43s fitted layer 24 (25 of 41): 499 km
+04:18:24 +47s fitted layer 25 (26 of 41): 492 km
+04:19:07 +43s fitted layer 26 (27 of 41): 490 km
+04:19:50 +43s fitted layer 27 (28 of 41): 487 km
+04:20:36 +46s fitted layer 28 (29 of 41): 485 km
+04:21:20 +43s fitted layer 29 (30 of 41): 488 km
+04:22:02 +42s fitted layer 30 (31 of 41): 489 km
+04:22:47 +45s fitted layer 31 (32 of 41): 489 km
+04:23:30 +43s fitted layer 32 (33 of 41): 488 km
+04:24:12 +41s fitted layer 33 (34 of 41): 491 km
+04:24:54 +43s fitted layer 34 (35 of 41): 492 km
+04:25:37 +43s fitted layer 35 (36 of 41): 498 km
+04:26:19 +42s fitted layer 36 (37 of 41): 499 km
+04:27:02 +43s fitted layer 37 (38 of 41): 501 km
+04:27:45 +43s fitted layer 38 (39 of 41): 505 km
+04:28:27 +42s fitted layer 39 (40 of 41): 511 km
+04:29:11 +44s fitted layer 40 (41 of 41): 507 km
+04:29:12 +1s sarvam-m__P1__block__dev: 5,000 places, folds over 971 blocks
+04:29:12 +0s spelling floor (ridge): 577 km; centre of India: 922 km
+04:29:12 +0s | layer | median km (95% CI) | spelling floor km | gain km (95% CI) | gain share |
+04:29:12 +0s |---|---|---|---|---|
+04:29:12 +0s | 0 | 670 (639 to 704) | 577 | -94 (-115 to -76) | -16.3% |
+04:29:12 +0s | 1 | 603 (575 to 634) | 577 | -26 (-43 to -11) | -4.5% |
+04:29:12 +0s | 2 | 601 (573 to 628) | 577 | -25 (-40 to -9) | -4.3% |
+04:29:12 +0s | 3 | 594 (570 to 620) | 577 | -17 (-31 to -5) | -3.0% |
+04:29:12 +0s | 4 | 584 (556 to 608) | 577 | -7 (-20 to 8) | -1.2% |
+04:29:12 +0s | 5 | 568 (545 to 592) | 577 | 9 (-6 to 22) | 1.5% |
+04:29:12 +0s | 6 | 558 (536 to 588) | 577 | 19 (3 to 32) | 3.2% |
+04:29:12 +0s | 7 | 556 (532 to 575) | 577 | 20 (8 to 35) | 3.5% |
+04:29:12 +0s | 8 | 537 (518 to 559) | 577 | 40 (25 to 54) | 7.0% |
+04:29:12 +0s | 9 | 533 (511 to 556) | 577 | 44 (29 to 59) | 7.6% |
+04:29:12 +0s | 10 | 523 (504 to 545) | 577 | 54 (38 to 68) | 9.3% |
+04:29:12 +0s | 11 | 520 (499 to 541) | 577 | 56 (41 to 72) | 9.8% |
+04:29:12 +0s | 12 | 513 (492 to 535) | 577 | 64 (47 to 80) | 11.1% |
+04:29:12 +0s | 13 | 511 (487 to 536) | 577 | 65 (50 to 84) | 11.3% |
+04:29:12 +0s | 14 | 511 (488 to 538) | 577 | 66 (47 to 82) | 11.4% |
+04:29:12 +0s | 15 | 510 (493 to 533) | 577 | 66 (49 to 83) | 11.5% |
+04:29:12 +0s | 16 | 513 (494 to 536) | 577 | 63 (48 to 80) | 11.0% |
+04:29:12 +0s | 17 | 510 (493 to 533) | 577 | 67 (50 to 82) | 11.6% |
+04:29:12 +0s | 18 | 511 (492 to 536) | 577 | 65 (49 to 82) | 11.4% |
+04:29:12 +0s | 19 | 508 (488 to 528) | 577 | 69 (53 to 86) | 11.9% |
+04:29:12 +0s | 20 | 509 (485 to 529) | 577 | 68 (52 to 86) | 11.8% |
+04:29:12 +0s | 21 | 507 (482 to 528) | 577 | 70 (54 to 88) | 12.1% |
+04:29:12 +0s | 22 | 502 (477 to 525) | 577 | 74 (57 to 92) | 12.9% |
+04:29:12 +0s | 23 | 500 (477 to 521) | 577 | 77 (61 to 95) | 13.4% |
+04:29:12 +0s | 24 | 499 (478 to 521) | 577 | 78 (61 to 95) | 13.5% |
+04:29:12 +0s | 25 | 492 (473 to 514) | 577 | 85 (67 to 102) | 14.8% |
+04:29:12 +0s | 26 | 490 (468 to 513) | 577 | 87 (70 to 104) | 15.0% |
+04:29:12 +0s | 27 | 487 (467 to 508) | 577 | 90 (73 to 107) | 15.5% |
+04:29:12 +0s | 28 (chosen) | 485 (467 to 507) | 577 | 91 (74 to 108) | 15.8% |
+04:29:12 +0s | 29 | 488 (468 to 511) | 577 | 89 (72 to 105) | 15.4% |
+04:29:12 +0s | 30 | 489 (468 to 511) | 577 | 88 (70 to 103) | 15.2% |
+04:29:12 +0s | 31 | 489 (468 to 513) | 577 | 88 (69 to 104) | 15.3% |
+04:29:12 +0s | 32 | 488 (470 to 510) | 577 | 89 (72 to 105) | 15.4% |
+04:29:12 +0s | 33 | 491 (470 to 514) | 577 | 86 (68 to 104) | 14.9% |
+04:29:12 +0s | 34 | 492 (471 to 515) | 577 | 84 (68 to 101) | 14.6% |
+04:29:12 +0s | 35 | 498 (478 to 519) | 577 | 79 (63 to 96) | 13.7% |
+04:29:12 +0s | 36 | 499 (481 to 521) | 577 | 78 (61 to 93) | 13.5% |
+04:29:12 +0s | 37 | 501 (480 to 523) | 577 | 75 (59 to 93) | 13.1% |
+04:29:12 +0s | 38 | 505 (486 to 528) | 577 | 71 (55 to 86) | 12.4% |
+04:29:12 +0s | 39 | 511 (492 to 531) | 577 | 65 (49 to 81) | 11.3% |
+04:29:12 +0s | 40 | 507 (486 to 530) | 577 | 69 (54 to 87) | 12.0% |
+04:29:54 +42s shuffled positions, layer 28: 925 km (centre of India 922 km)
+04:29:54 +0s four metros: Mumbai 587 km, New Delhi 610 km, Chennai not in these rows, Kolkata not in these rows
+04:29:54 +0s === sarvam-m: pack step 2: results/layers/sarvam-m__P1__block__dev.csv, results/oof/sarvam-m__P1__block__dev.parquet, results/oof/sarvam-m__P1__block__dev__floor-gbt.parquet, results/oof/sarvam-m__P1__block__dev__floor-ridge.parquet
+04:30:05 +0s === sarvam-m: step 3 of 4, extract eval, the best dev layer and its neighbours
+04:30:05 +0s $ /usr/bin/python3 -m manchitra.cli extract --model sarvam-m --places results/places_main.parquet --prompt P1 --tiers all --pool eval --layers-from results/layers/sarvam-m__P1__block__dev.csv --out data/acts
+04:30:06 +1s loading sarvam-m (sarvamai/sarvam-m); a first run downloads the weights
+04:30:11 +4s [transformers] `tokenizer_class` is `LlamaTokenizerFast` but `tokenizer.json` is ByteLevel; loading `TokenizersBackend`. Set `tokenizer_class` to `TokenizersBackend` in `tokenizer_config.json`.
+04:30:12 +2s [transformers] The tokenizer you are loading from 'sarvamai/sarvam-m' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+04:31:12 +60s ... still running (1 min)
+04:32:12 +60s ... still running (2 min)
+04:32:29 +17s [transformers] The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+04:32:29 +0s loaded in 143 s: 40 layers
+04:32:34 +5s   64 of 13,802 prompts, 5 s
+04:33:00 +26s   1,408 of 13,802 prompts, 31 s
+04:33:27 +27s   2,816 of 13,802 prompts, 58 s
+04:33:54 +27s   4,160 of 13,802 prompts, 85 s
+04:34:22 +28s   5,568 of 13,802 prompts, 113 s
+04:34:49 +27s   6,912 of 13,802 prompts, 140 s
+04:35:17 +28s   8,320 of 13,802 prompts, 168 s
+04:35:45 +27s   9,664 of 13,802 prompts, 196 s
+04:36:14 +29s   11,072 of 13,802 prompts, 224 s
+04:36:44 +31s   12,480 of 13,802 prompts, 255 s
+04:37:12 +27s   13,802 of 13,802 prompts, 282 s
+04:37:15 +3s sarvam-m: load 143 s, extract 285 s -> data/acts/sarvam-m/P1/eval
+04:37:17 +3s === sarvam-m: pack step 3: data/acts/sarvam-m/P1/eval
+04:40:59 +0s === sarvam-m: step 4 of 4, probe eval
+04:40:59 +0s $ /usr/bin/python3 -m manchitra.cli probe --acts data/acts/sarvam-m/P1/eval --places results/places_main.parquet --out results --best-layer-from results/layers/sarvam-m__P1__block__dev.csv
+04:41:00 +2s sarvam-m__P1__block__eval: fitting the spelling floors on 13,802 places
+04:42:00 +60s ... still running (1 min)
+04:43:00 +60s ... still running (2 min)
+04:44:00 +60s ... still running (3 min)
+04:45:00 +60s ... still running (4 min)
+04:46:00 +60s ... still running (5 min)
+04:47:00 +60s ... still running (6 min)
+04:48:00 +60s ... still running (7 min)
+04:49:00 +60s ... still running (8 min)
+04:50:00 +60s ... still running (9 min)
+04:51:00 +60s ... still running (10 min)
+04:52:00 +60s ... still running (11 min)
+04:53:00 +60s ... still running (12 min)
+04:54:00 +60s ... still running (13 min)
+04:54:01 +1s fitted layer 27 (1 of 3): 472 km
+04:55:01 +60s ... still running (14 min)
+04:56:01 +60s ... still running (15 min)
+04:57:02 +60s ... still running (16 min)
+04:57:35 +34s fitted layer 28 (2 of 3): 473 km
+04:58:35 +60s ... still running (18 min)
+04:59:35 +60s ... still running (19 min)
+05:00:35 +60s ... still running (20 min)
+05:01:03 +27s fitted layer 29 (3 of 3): 473 km
+05:01:05 +3s sarvam-m__P1__block__eval: 13,802 places, folds over 1,161 blocks
+05:01:05 +0s spelling floor (ridge): 539 km; centre of India: 874 km
+05:01:05 +0s | layer | median km (95% CI) | spelling floor km | gain km (95% CI) | gain share |
+05:01:05 +0s |---|---|---|---|---|
+05:01:05 +0s | 27 | 472 (452 to 491) | 539 | 67 (58 to 79) | 12.5% |
+05:01:05 +0s | 28 (chosen) | 473 (457 to 492) | 539 | 66 (57 to 77) | 12.2% |
+05:01:05 +0s | 29 | 473 (457 to 491) | 539 | 66 (58 to 76) | 12.2% |
+05:02:05 +60s ... still running (21 min)
+05:03:05 +60s ... still running (22 min)
+05:04:05 +60s ... still running (23 min)
+05:04:23 +18s shuffled positions, layer 28: 871 km (centre of India 874 km)
+05:04:23 +0s four metros: Mumbai not in these rows, New Delhi not in these rows, Chennai 284 km, Kolkata 478 km
+05:04:24 +0s G1 check (gain share >= 15% and interval above 0): FAIL
+05:04:24 +0s === sarvam-m: pack step 4: results/layers/sarvam-m__P1__block__eval.csv, results/oof/sarvam-m__P1__block__eval.parquet, results/oof/sarvam-m__P1__block__eval__floor-gbt.parquet, results/oof/sarvam-m__P1__block__eval__floor-ridge.parquet, results/gates/sarvam-m__P1__block__eval.json

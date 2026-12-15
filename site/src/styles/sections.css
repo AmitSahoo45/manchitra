@@ -1,0 +1,68 @@
+/* Method steps, limits and credits. */
+.steps {
+  counter-reset: step;
+  list-style: none;
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 900px) {
+  .steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+}
+
+.steps li {
+  counter-increment: step;
+  padding-top: var(--space-3);
+  border-top: 2px solid var(--rule);
+}
+
+.steps li::before {
+  content: counter(step);
+  display: block;
+  font-size: var(--text-3xl);
+  line-height: 1;
+  font-weight: 760;
+  font-stretch: var(--wide);
+  color: var(--accent-text);
+  margin-bottom: var(--space-2);
+}
+
+.steps p {
+  margin-top: var(--space-2);
+  color: var(--muted);
+}
+
+.limits {
+  max-width: calc(var(--measure) + var(--space-6));
+  padding: var(--space-5) var(--space-5) var(--space-5) var(--space-6);
+  border-left: 4px solid var(--dot-decoded);
+  background: var(--surface);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.limits h2 {
+  font-size: var(--text-xl);
+}
+
+.limits ul {
+  margin: var(--space-3) 0 0;
+  padding-left: var(--space-4);
+  display: grid;
+  gap: var(--space-2);
+}
+
+.credits {
+  margin-top: var(--space-8);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  display: grid;
+  gap: var(--space-2);
+  max-width: var(--measure);
+}
