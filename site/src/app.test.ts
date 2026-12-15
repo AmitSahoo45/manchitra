@@ -5,14 +5,14 @@ import { App } from "./App";
 import type { ModelEntry } from "./lib/data";
 import { ModelTable, StateTable } from "./components/ScoreTable";
 
-describe("the dot key", () => {
-  it("names the decoded dots as read from inside the AI, with no empty brackets before the data loads", () => {
+describe("the sky's key", () => {
+  it("says the gold dots are on their way before the data loads, with no empty brackets", () => {
     const html = renderToStaticMarkup(createElement(App));
-    expect(html).toContain('<ul class="dot-key"');
-    const key = html.split('class="dot-key"')[1].split("</ul>")[0];
-    expect(key.match(/<li/g)).toHaveLength(2);
-    expect(key).toContain("Where the place really is");
-    expect(key).toContain("Read from inside the AI");
+    expect(html).toContain('class="sky-key"');
+    const key = html.split('class="sky-key"')[1].split("</p>")[0];
+    expect(key.match(/class="key /g)).toHaveLength(2);
+    expect(key).toContain("Loading the dots for the AI");
+    expect(key).toContain("Where the places really are");
     expect(key).not.toContain("()");
   });
 });
@@ -20,12 +20,12 @@ describe("the dot key", () => {
 describe("the page frame", () => {
   const html = renderToStaticMarkup(createElement(App));
 
-  it("keeps one live region for the prompt card, already there while the data loads", () => {
+  it("keeps one live region for the answer, already there while the data loads", () => {
     expect(html.match(/aria-live="polite"/g)).toHaveLength(1);
   });
 
-  it("puts the theme switch in a page header landmark", () => {
-    expect(html).toContain('<header class="topbar"');
+  it("opens with the headline that says what this is", () => {
+    expect(html.replace(/<[^>]+>/g, "")).toContain("India, as an AI remembers it.");
   });
 });
 

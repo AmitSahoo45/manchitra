@@ -19,6 +19,12 @@ interface Props {
   domain: [number, number];
   zeroLabel: string;
   axisLabel: string;
+  /** The row on show, when the names switch the model. */
+  selected?: string;
+  /** Makes each name a button that puts its model on show. */
+  onSelect?: (key: string) => void;
+  /** Models whose dots did not load: not offered, and marked as such. */
+  missing?: ReadonlySet<string>;
 }
 
 function round(v: number): number {
@@ -31,7 +37,7 @@ function round(v: number): number {
  * interval sits on one side of zero; an open dot means no clear difference. Each row also says its
  * gain and interval in words, so nothing depends on hovering.
  */
-export function GainRows({ rows, domain, zeroLabel, axisLabel }: Props) {
+export function GainRows({ rows, domain, zeroLabel, axisLabel, selected, onSelect, missing }: Props) {
   const [d0, d1] = domain;
   const pct = (v: number) => round(Math.min(100, Math.max(0, ((v - d0) / (d1 - d0)) * 100)));
   const ticks = niceTicks(d0, d1, 4).filter((t) => t !== 0);
@@ -40,10 +46,34 @@ export function GainRows({ rows, domain, zeroLabel, axisLabel }: Props) {
       <ol className="gc-rows">
         {rows.map((r) => {
           const v = verdict(r.lo, r.hi);
+          const failed = missing?.has(r.key) ?? false;
           return (
-            <li key={r.key} className="gc-row">
+            <li key={r.key} className={onSelect && r.key === selected ? "gc-row selected" : "gc-row"}>
               <span className="gc-label">
-                <span className="gc-name">{r.label}</span>
+                {onSelect ? (
+                  <>
+                    <button
+                      type="button"
+                      className="gc-pick"
+                      aria-pressed={r.key === selected}
+                      disabled={failed}
+                      onClick={() => onSelect(r.key)}
+                    >
+                      {r.label}
+                    </button>
+                    {failed ? (
+                      <span className="gc-onshow gc-failed">Could not load</span>
+                    ) : (
+                      r.key === selected && (
+                        <span className="gc-onshow" aria-hidden="true">
+                          On show
+                        </span>
+                      )
+                    )}
+                  </>
+                ) : (
+                  <span className="gc-name">{r.label}</span>
+                )}
                 {r.sub && <span className="gc-sub">{r.sub}</span>}
               </span>
               <span className="gc-track" aria-hidden="true">

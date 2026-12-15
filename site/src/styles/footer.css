@@ -1,0 +1,193 @@
+/* The page's footer: name, a line on the page, GitHub, three link columns, credits, then a scene
+   of the places' own lights that fades up into the night (components/SiteFooter.tsx). */
+.site-footer {
+  position: relative;
+  margin-top: var(--space-6);
+  border-top: 1px solid var(--edge);
+  background: linear-gradient(to bottom, var(--night) 0%, var(--night-deep) 100%);
+  overflow: hidden;
+}
+
+.footer-top,
+.site-footer .credits,
+.footer-bottom {
+  max-width: var(--shell);
+  margin-inline: auto;
+  padding-inline: var(--space-5);
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--space-7);
+  padding-top: var(--space-8);
+}
+
+.footer-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--text-lg);
+  font-weight: 760;
+  font-stretch: 116%;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.footer-glyph {
+  flex: none;
+}
+
+.footer-glyph .glyph-real {
+  fill: none;
+  stroke: var(--sky-real);
+  stroke-width: 2;
+}
+
+.footer-glyph .glyph-pull {
+  stroke: var(--sky-real);
+  stroke-opacity: 0.45;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.footer-glyph .glyph-guess {
+  fill: var(--dot-ai-core);
+}
+
+.footer-about {
+  max-width: 44ch;
+  margin: 14px 0 0;
+  color: var(--ink-soft);
+  font-size: var(--text-md);
+  line-height: 1.5;
+}
+
+.footer-social {
+  display: flex;
+  gap: 14px;
+  margin: 22px 0 0;
+}
+
+.footer-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid var(--edge-strong);
+  color: var(--ink);
+}
+
+.footer-icon svg {
+  fill: currentColor;
+}
+
+.footer-icon:hover {
+  border-color: var(--dot-ai);
+  color: var(--dot-ai-core);
+}
+
+.footer-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.site-footer .footer-title {
+  margin: 0 0 14px;
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 680;
+  font-stretch: 108%;
+  letter-spacing: 0;
+}
+
+.footer-column ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-column a {
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+
+.footer-column a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site-footer .credits {
+  margin-top: var(--space-7);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--edge);
+  font-size: var(--text-xs);
+}
+
+.site-footer .credits p {
+  max-width: 96ch;
+  margin: 0;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  margin-top: var(--space-5);
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+.footer-sky {
+  position: relative;
+  margin-top: var(--space-4);
+}
+
+.footer-scene {
+  display: block;
+  width: 100%;
+  height: clamp(220px, 30vw, 440px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 55%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 55%);
+}
+
+.footer-sky-note {
+  position: absolute;
+  bottom: var(--space-4);
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  white-space: nowrap;
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+}
+
+@media (max-width: 899px) {
+  .footer-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+    padding-top: var(--space-7);
+  }
+
+  .footer-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--space-5);
+  }
+
+  .footer-scene {
+    height: clamp(260px, 78vw, 420px);
+  }
+}

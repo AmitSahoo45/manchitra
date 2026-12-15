@@ -52,7 +52,7 @@ export function LookupBox({ index, total, onSelect }: Props) {
         role="combobox"
         autoComplete="off"
         spellCheck={false}
-        placeholder={index ? "For example, Balasore" : "Loading places…"}
+        placeholder={index ? "For example, Bhubaneswar" : "Loading places…"}
         disabled={!index}
         aria-expanded={showList}
         aria-controls={listId}

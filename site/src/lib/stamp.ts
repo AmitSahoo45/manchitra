@@ -74,6 +74,22 @@ export function stampDots(
   over: Uint32Array,
 ): void {
   out.set(base);
+  stampInto(out, base, pos, k, v, over);
+}
+
+/**
+ * stampDots without first copying the base into `out`: a second set of dots (the opening's newest
+ * lights, larger and brighter) drawn on the same frame. `over` is still looked up by the base's
+ * alpha, so a pixel's colour does not depend on how many dots cover it.
+ */
+export function stampInto(
+  out: Uint32Array,
+  base: Uint32Array,
+  pos: Float32Array,
+  k: { ax: number; bx: number; ay: number; by: number },
+  v: StampView,
+  over: Uint32Array,
+): void {
   const n = pos.length >> 1;
   const half = v.side / 2;
   for (let i = 0; i < n; i++) {

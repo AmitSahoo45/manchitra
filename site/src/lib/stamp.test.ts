@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { coverageToPixels, discMask, overTable, packRgba, squareSide, stampDiscs, stampDots } from "./stamp";
+import {
+  coverageToPixels,
+  discMask,
+  overTable,
+  packRgba,
+  squareSide,
+  stampDiscs,
+  stampDots,
+  stampInto,
+} from "./stamp";
 
 const W = 8;
 const H = 8;
@@ -55,6 +64,19 @@ describe("dots stamped into a pixel buffer for frames in motion", () => {
     expect(out[6 * 16 + 6]).toBe(7);
     expect(out[9 * 16 + 9]).toBe(7);
     expect(out[10 * 16 + 10]).toBe(0);
+  });
+});
+
+describe("a second set of dots on the same frame", () => {
+  it("keeps the dots already drawn and still takes its colour from the rings' alpha", () => {
+    const base = new Uint32Array(W * H);
+    base[5 * W + 5] = packRgba(10, 20, 30, 255);
+    const f = frameOf(base);
+    stampDots(f.out, f.base, new Float32Array([2, 2]), identity, view, new Uint32Array(256).map(() => 7));
+    stampInto(f.out, f.base, new Float32Array([6, 6]), identity, view, new Uint32Array(256).map((_, a) => 9000 + a));
+    expect(f.out[1 * W + 1]).toBe(7);
+    expect(f.out[5 * W + 5]).toBe(9255);
+    expect(f.out[6 * W + 6]).toBe(9000);
   });
 });
 

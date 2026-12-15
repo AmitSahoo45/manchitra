@@ -28,14 +28,15 @@ vi.mock("./hooks/useDots", () => ({
   useDots: () => ({ dots: data.dots, missing: data.missing }),
 }));
 
-vi.mock("./components/DotCanvas", async () => {
+vi.mock("./components/Sky", async () => {
   const react = await import("react");
   return {
-    DotCanvas: (p: { decoded: Float32Array | null; selected: number | null }) =>
+    Sky: (p: { positions: Float32Array | null; selected: number | null; label: string }) =>
       react.createElement("div", {
-        className: "canvas-probe",
-        "data-dots": p.decoded ? "yes" : "no",
+        className: "sky-probe",
+        "data-dots": p.positions ? "yes" : "no",
         "data-selected": String(p.selected),
+        "data-label": p.label,
       }),
   };
 });
@@ -43,13 +44,13 @@ vi.mock("./components/DotCanvas", async () => {
 const model = new Float32Array([19.6, 85.5, 21.9, 86.1, 20.1, 85.2, 20.7, 85.9, 21.3, 85.6]);
 const spelling = new Float32Array([20.3, 84.1, 22.4, 85.0, 21.5, 84.4, 19.1, 84.8, 22.0, 84.9]);
 
-function render(): { html: string; card: string } {
+/** The page, and the text of its live region and answer, tags removed. */
+function render(): { html: string; text: string } {
   const html = renderToStaticMarkup(createElement(App));
   const live = html.split('aria-live="polite">')[1].split("</p>")[0];
-  const card = html.includes('class="prompt-card"')
-    ? html.split('class="prompt-card"')[1].split("</section>")[0]
-    : "";
-  return { html, card: `${live} ${card}`.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ") };
+  // The answer slot is the last thing in the opening's section.
+  const answer = html.split('class="answer-slot">')[1]?.split("</section>")[0] ?? "";
+  return { html, text: `${live} ${answer}`.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ") };
 }
 
 beforeEach(() => {
@@ -57,55 +58,67 @@ beforeEach(() => {
   data.missing = new Set();
 });
 
-describe("the hero with its data", () => {
-  it("holds the dots back until the example place is known, so the opening bloom runs once", () => {
+describe("the opening with its data", () => {
+  it("lights the sky as soon as the model's dots are in, without waiting for the spelling file", () => {
     data.dots = { m: model };
     const { html } = render();
-    expect(html).toContain('data-dots="no"');
-    expect(html).toContain('class="prompt-card loading"');
+    expect(html).toContain('data-dots="yes"');
   });
 
-  it("starts the dots and the example together once both files are in", () => {
+  it("shows no example until the lights are on, so the opening is not cut short", () => {
     data.dots = { m: model, spelling };
-    const { html } = render();
-    expect(html).toContain('data-dots="yes"');
-    expect(html).not.toContain('data-selected="null"');
-    expect(html).not.toContain('class="prompt-card loading"');
-  });
-
-  it("still fills the card when the spelling file fails, using the model's middle place", () => {
-    data.dots = { m: model };
-    data.missing = new Set(["spelling"]);
-    const { html, card } = render();
-    expect(html).toContain('data-dots="yes"');
-    expect(html).not.toContain('class="prompt-card loading"');
-    expect(card).toMatch(/In India, there is a place called (Puri|Balasore|Cuttack|Konark|Jajpur)/);
-    // The place was picked by the model's own median error: the card says that, and says the
-    // spelling-only guess could not load instead of loading for good.
-    expect(card).toContain("it puts half of all places nearer their real position than");
-    expect(card).not.toContain("gain more");
-    expect(card).toContain("Spelling only: Could not load.");
-    expect(card).not.toContain("Loading");
+    const { html, text } = render();
+    expect(html).toContain('data-selected="null"');
+    expect(text.trim()).toBe("");
   });
 
   it("says the model's dots did not load instead of waiting for good", () => {
     data.dots = { spelling };
     data.missing = new Set(["m"]);
-    const { html, card } = render();
-    expect(html).not.toContain('class="prompt-card loading"');
-    expect(html).not.toContain('aria-busy="true"');
-    // Spoken through the live region, and shown in the card's place.
-    expect(card).toContain("The dots for Llama-3.1-8B did not load. Reload the page, or pick another model.");
-    expect(html.split('class="prompt-card failed"')[1] ?? "").toContain("did not load");
+    const { html, text } = render();
+    expect(html).toContain('data-dots="no"');
+    expect(text).toContain("The dots for Llama-3.1-8B did not load. Reload the page, or pick another model.");
+  });
+});
+
+describe("the sky's key and label", () => {
+  const key = (html: string) =>
+    (html.split('class="sky-key')[1]?.split("</p>")[0] ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  const label = (html: string) => html.match(/data-label="([^"]*)"/)?.[1] ?? "";
+
+  it("says the model's dots are on their way, instead of naming the model over lights that are not its own", () => {
+    data.dots = { spelling };
+    const { html } = render();
+    expect(key(html)).toContain("Loading the dots for Llama-3.1-8B");
+    expect(key(html)).not.toContain("Read from inside");
+    expect(label(html)).toContain("Loading the dots for Llama-3.1-8B");
+    expect(label(html)).not.toContain("Gold lights");
   });
 
-  it("describes every position by distance and direction only, never by coordinates (rule R2)", () => {
+  it("says the model's dots did not load when its file failed", () => {
+    data.dots = { spelling };
+    data.missing = new Set(["m"]);
+    const { html } = render();
+    expect(key(html)).toContain("The dots for Llama-3.1-8B did not load");
+    expect(label(html)).toContain("The dots for Llama-3.1-8B did not load");
+  });
+
+  it("reads from inside the model once its dots are in", () => {
     data.dots = { m: model, spelling };
-    const { card } = render();
-    expect(card).toMatch(/\d+ km (north|south|east|west)/);
-    expect(card).not.toMatch(/°|\d+\.\d{2,}/);
-    for (const v of [...data.places.lat, ...data.places.lon, ...model, ...spelling]) {
-      expect(card).not.toContain(v.toFixed(1));
-    }
+    const { html } = render();
+    expect(key(html)).toContain("Read from inside Llama-3.1-8B");
+    expect(label(html)).toContain("Gold lights: where Llama-3.1-8B puts them");
+  });
+});
+
+describe("the footer on the page", () => {
+  it("links only to sections the page has", () => {
+    data.dots = { m: model, spelling };
+    const { html } = render();
+    const footer = html.slice(html.indexOf('<footer class="site-footer"'));
+    const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+    const inPage = [...footer.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
+    expect(inPage.length).toBeGreaterThan(3);
+    for (const id of inPage) expect(ids, `#${id}`).toContain(id);
   });
 });

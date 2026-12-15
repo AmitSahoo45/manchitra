@@ -51,11 +51,6 @@ export function describeError(km: number, direction: Direction): string {
   return `${Math.round(km).toLocaleString("en-IN")} km ${direction} of its real position`;
 }
 
-export function describeShort(km: number, direction: Direction): string {
-  if (km < 0.5) return "less than 1 km off";
-  return `${Math.round(km).toLocaleString("en-IN")} km ${direction}`;
-}
-
 /** Distance and direction from a place's real position to its position under `dots`. */
 export function errorAt(
   places: PlacesJson,

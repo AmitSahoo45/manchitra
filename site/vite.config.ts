@@ -9,5 +9,7 @@ export default defineConfig({
   test: {
     environment: "node",
     include: ["src/**/*.test.ts"],
+    // Keep the text of stylesheets that tests read with ?raw; other CSS imports stay empty.
+    css: { include: [/\.css\?raw$/] },
   },
 });

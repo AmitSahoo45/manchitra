@@ -1,13 +1,5 @@
 import type { ModelEntry } from "../../lib/data";
 import { countWord, ofModels, verdict } from "../../lib/labels";
-import { LayerChart } from "../charts/LayerChart";
-import { ModelSelect } from "../ModelSelect";
-
-interface Props {
-  models: ModelEntry[];
-  selected: string;
-  onSelect: (key: string) => void;
-}
 
 /**
  * What the layer curves show against spelling only on the dev places, counted from the data: a
@@ -47,22 +39,4 @@ export function layersText(models: ModelEntry[]): { heading: string; first: stri
         ? `At layer 0, where the name goes in, ${n === 1 ? "the model does" : "every model does"} worse than spelling only.`
         : `At layer 0, where the name goes in, ${of(firstWorse)} models do worse than spelling only.`;
   return { heading, first, scored };
-}
-
-export function Layers({ models, selected, onSelect }: Props) {
-  if (!models.length) return null;
-  const key = models.some((m) => m.key === selected) ? selected : models[0].key;
-  const { heading, first, scored } = layersText(models);
-  return (
-    <section className="section" aria-labelledby="layers-title">
-      <h2 id="layers-title">{heading}</h2>
-      <p className="section-lede">
-        {first && `${first} `}A model passes the name through dozens of layers. We read each one.
-        The position is chosen from the layer that does best on a separate set of places, never on
-        the places we score. {scored}
-      </p>
-      <ModelSelect models={models} value={key} onChange={onSelect} />
-      <LayerChart models={models} selected={key} />
-    </section>
-  );
 }

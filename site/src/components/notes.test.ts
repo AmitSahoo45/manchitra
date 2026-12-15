@@ -2,7 +2,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import type { ModelEntry } from "../lib/data";
-import { ModelSwitcher } from "./ModelSwitcher";
+import { ModelPicker } from "./ModelPicker";
 import { ModelTable } from "./ScoreTable";
 
 const NOTE = "Research use only (Sarvam AI Research License)";
@@ -33,19 +33,13 @@ function entry(key: string, note: string, median: number): ModelEntry {
 const models = [entry("plain", "", 450), entry("noted", NOTE, 400)];
 
 describe("a model's licence note", () => {
-  it("shows in the switcher beside that model only", () => {
-    const html = renderToStaticMarkup(
-      createElement(ModelSwitcher, {
-        models,
-        value: "plain",
-        missing: new Set<string>(),
-        onChange: () => {},
-      }),
-    );
-    const [plain, noted, spelling] = html.split("<label").slice(1);
-    expect(noted).toContain(NOTE);
-    expect(plain).not.toContain(NOTE);
-    expect(spelling).not.toContain(NOTE);
+  it("shows beside the model picker while that model is on show, and not otherwise", () => {
+    const picker = (value: string) =>
+      renderToStaticMarkup(
+        createElement(ModelPicker, { models, value, missing: new Set<string>(), onChange: () => {} }),
+      );
+    expect(picker("noted").split("</select>")[1]).toContain(NOTE);
+    expect(picker("plain")).not.toContain(NOTE);
   });
 
   it("shows in the score table on that model's row only", () => {

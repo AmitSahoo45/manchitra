@@ -17,7 +17,7 @@ const LLAMA_LICENCES: [prefix: string, name: string, href: string][] = [
 export function Credits({ models }: { models: ModelEntry[] }) {
   const llama = LLAMA_LICENCES.filter(([prefix]) => models.some((m) => m.key.startsWith(prefix)));
   return (
-    <footer className="credits">
+    <div className="credits" id="credits">
       <p>
         Place names and positions: <a href="https://www.geonames.org/">GeoNames</a>, licensed
         under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The place set
@@ -37,6 +37,6 @@ export function Credits({ models }: { models: ModelEntry[] }) {
           .
         </p>
       )}
-    </footer>
+    </div>
   );
 }

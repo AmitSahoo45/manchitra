@@ -1,6 +1,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import storyCss from "../../styles/story.css?raw";
 import { GainRows, type GainRow } from "./GainRows";
 
 const row = (key: string, value: number, lo: number, hi: number): GainRow => ({
@@ -64,5 +65,61 @@ describe("the gain chart's axis", () => {
     const html = render([row("a", 40, 10, 70)]);
     expect(html).toMatch(/class="gc-tick" data-edge="start" style="left:0%"/);
     expect(html).toMatch(/class="gc-tick" data-edge="end" style="left:100%"/);
+  });
+});
+
+describe("the gain chart as a model switch", () => {
+  it("makes each name a button that says which model is on show", () => {
+    const html = renderToStaticMarkup(
+      createElement(GainRows, {
+        rows: [row("a", 40, 10, 70), row("b", -20, -50, 10)],
+        domain: [-100, 100] as [number, number],
+        zeroLabel: "Spelling only, 490 km",
+        axisLabel: "Km closer than spelling only",
+        selected: "b",
+        onSelect: () => {},
+      }),
+    );
+    expect(html.match(/<button type="button" class="gc-pick"/g)).toHaveLength(2);
+    expect(html.match(/aria-pressed="true"/g)).toHaveLength(1);
+    expect(html).toMatch(/aria-pressed="true"[^>]*>b</);
+  });
+
+  it("keeps the On show badge out of the button's name", () => {
+    const html = renderToStaticMarkup(
+      createElement(GainRows, {
+        rows: [row("a", 40, 10, 70), row("b", -20, -50, 10)],
+        domain: [-100, 100] as [number, number],
+        zeroLabel: "Spelling only, 490 km",
+        axisLabel: "Km closer than spelling only",
+        selected: "b",
+        onSelect: () => {},
+      }),
+    );
+    expect(html).toContain('aria-pressed="true">b</button><span class="gc-onshow" aria-hidden="true">On show</span>');
+    expect(html.match(/gc-onshow/g)).toHaveLength(1);
+    // Text that CSS generates on a button joins its accessible name ("bOn show").
+    expect(storyCss).not.toMatch(/\.gc-pick[^{]*::?(after|before)\s*\{[^}]*content:/);
+  });
+
+  it("does not offer a model whose dots did not load, and says so", () => {
+    const html = renderToStaticMarkup(
+      createElement(GainRows, {
+        rows: [row("a", 40, 10, 70), row("b", -20, -50, 10)],
+        domain: [-100, 100] as [number, number],
+        zeroLabel: "Spelling only",
+        axisLabel: "Km closer",
+        selected: "a",
+        onSelect: () => {},
+        missing: new Set(["b"]),
+      }),
+    );
+    expect(html).toMatch(/<button[^>]*disabled=""[^>]*>b<\/button>/);
+    expect(html).not.toMatch(/<button[^>]*disabled=""[^>]*>a<\/button>/);
+    expect(html.replace(/<[^>]+>/g, " ")).toContain("Could not load");
+  });
+
+  it("stays plain text when nothing can be picked", () => {
+    expect(render([row("a", 40, 10, 70)])).not.toContain("<button");
   });
 });

@@ -1,175 +1,325 @@
-import { useMemo, useState } from "react";
-import { Credits } from "./components/Credits";
-import { DotCanvas } from "./components/DotCanvas";
-import { DotKey } from "./components/DotKey";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { answerSummary, ExampleAnswer } from "./components/ExampleAnswer";
 import { Limits } from "./components/Limits";
 import { LookupBox } from "./components/LookupBox";
-import { ModelSwitcher } from "./components/ModelSwitcher";
-import { failedText, PromptCard, promptSummary, type PromptCardProps } from "./components/PromptCard";
-import { Hero } from "./components/sections/Hero";
+import { ModelPicker } from "./components/ModelPicker";
+import { Opening } from "./components/Opening";
 import { HowItWorks } from "./components/sections/HowItWorks";
-import { Layers } from "./components/sections/Layers";
-import { Scorecard } from "./components/sections/Scorecard";
+import { byGain } from "./components/sections/rows";
 import { States } from "./components/sections/States";
-import { Tiers } from "./components/sections/Tiers";
-import { ThemeToggle } from "./components/ThemeToggle";
+import { ModelTable, TierTable } from "./components/ScoreTable";
+import { SiteFooter } from "./components/SiteFooter";
+import { Sky } from "./components/Sky";
+import { Story } from "./components/story/Story";
+import { TownCard } from "./components/TownCard";
+import { useActiveStep } from "./hooks/useActiveStep";
 import { useDots } from "./hooks/useDots";
 import { useSiteData } from "./hooks/useSiteData";
 import { SPELLING } from "./lib/data";
-import { direction8, distanceKm, errorAt } from "./lib/describe";
+import { errorAt } from "./lib/describe";
 import { typicalPlace } from "./lib/example";
-import { shortName } from "./lib/labels";
+import { shortName, tierPlural } from "./lib/labels";
 import { buildIndex } from "./lib/search";
+import { shareImage } from "./lib/shareImage";
+import type { Tone } from "./lib/skyRenderer";
+import { skyMode, tierMask } from "./lib/story";
+import { failedText, formatHash, imageWords, modelLine, parseHash, placeLine, spellingLine } from "./lib/town";
 
-function mean(xs: number[]): number {
-  return xs.reduce((a, b) => a + b, 0) / Math.max(xs.length, 1);
+/** Real places the opening's prompt types before it settles on the example, north to south. */
+const OPENING_NAMES = ["Leh", "Jaisalmer", "Shillong", "Munnar", "Port Blair"];
+
+function reducedMotion(): boolean {
+  return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function token(name: string): string {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 }
 
 export function App() {
   const { places, models, states, failed } = useSiteData();
   const [chosen, setChosen] = useState("");
-  const [selected, setSelected] = useState<number | null>(null);
+  const [picked, setPicked] = useState<number | null>(null);
+  const [introDone, setIntroDone] = useState(false);
+  const [wantAll, setWantAll] = useState(false);
+  const [animate] = useState(() => !reducedMotion());
   const model = chosen || models[0]?.key || "";
-  const { dots, missing } = useDots(places, [model, SPELLING]);
+  const keys = useMemo(
+    () => (wantAll ? [model, SPELLING, ...models.map((m) => m.key)] : [model, SPELLING]),
+    [wantAll, model, models],
+  );
+  const { dots, missing } = useDots(places, keys);
 
   const n = places?.id.length ?? 0;
   const index = useMemo(() => (places ? buildIndex(places) : null), [places]);
-  const centre = useMemo(
-    () => (places ? { lat: mean(places.lat), lon: mean(places.lon) } : null),
-    [places],
-  );
   const spelling = model === SPELLING;
   const current = models.find((m) => m.key === model) ?? null;
-  const label = spelling ? "Spelling only" : current ? shortName(current.label) : "";
   const decoded = dots[model] ?? null;
   const spellingDots = dots[SPELLING] ?? null;
-  // The example is the model's median-gain place over spelling only. If the spelling file fails,
-  // it is the model's median-error place and the card says so; if the chosen file itself fails,
-  // the card says that in its place.
   const spellingFailed = missing.has(SPELLING);
-  const chosenFailed = missing.has(model);
   const example = useMemo(
     () => (places ? typicalPlace(places, decoded, spellingFailed ? decoded : spellingDots) : null),
     [places, decoded, spellingDots, spellingFailed],
   );
-  // The lowest dev error of any layer of any model: the card's layer bars share this scale.
-  const scaleBest = useMemo(() => {
-    const all = models.flatMap((m) => m.layers.filter((v): v is number => v !== null));
-    return all.length ? Math.min(...all) : null;
-  }, [models]);
-  const row = selected ?? example;
-  // Below the hero, spelling only has no layers or states of its own: those sections keep a model.
-  const sectionModel = spelling || !current ? (models[0]?.key ?? "") : current.key;
+  const shown = picked ?? (introDone ? example : null);
+  const names = useMemo(
+    () => (places ? OPENING_NAMES.filter((name) => places.name.includes(name)) : []),
+    [places],
+  );
+  // The prompt names the town on show: the example, or the visitor's pick, typed afresh.
+  const promptRow = picked ?? example;
+  const promptName = places && promptRow !== null ? places.name[promptRow] : null;
+
+  // The story under the opening: the screen across the middle of the window sets the sky.
+  const step = useActiveStep(models.length > 0);
+  const stepRef = useRef(step);
+  stepRef.current = step;
+  const mode = skyMode(step);
+  const inStory = step !== "opening";
+  const storyModel = current ?? models[0] ?? null;
+  const storyDots = storyModel ? (dots[storyModel.key] ?? null) : null;
+  const storySpelling = inStory && mode.use === "spelling" && spellingDots !== null;
+  const skyPositions = inStory ? (storySpelling ? spellingDots : storyDots) : decoded;
+  const skyTone: Tone = inStory ? (storySpelling ? "spelling" : "ai") : spelling ? "spelling" : "ai";
+  const emphasisTier = inStory ? mode.emphasis : null;
+  const emphasis = useMemo(
+    () => (places && emphasisTier ? tierMask(places.tier, emphasisTier) : null),
+    [places, emphasisTier],
+  );
+
+  // A shared link opens on its town and model.
+  useEffect(() => {
+    if (!places || !models.length) return;
+    const link = parseHash(window.location.hash);
+    if (link.model && (link.model === SPELLING || models.some((m) => m.key === link.model))) setChosen(link.model);
+    if (link.town !== null) {
+      const row = places.id.indexOf(link.town);
+      if (row >= 0) {
+        setPicked(row);
+        setWantAll(true);
+      }
+    }
+  }, [places, models]);
+
+  // The address follows the visitor's town and model, so a copied address reopens them.
+  useEffect(() => {
+    if (!places) return;
+    const hash = formatHash({ town: picked !== null ? places.id[picked] : null, model: chosen || null });
+    window.history.replaceState(null, "", hash || window.location.pathname + window.location.search);
+  }, [places, picked, chosen]);
+
+  // Once the lights are on, fetch every model, for the town card's ranking.
+  useEffect(() => {
+    if (!introDone) return;
+    const t = window.setTimeout(() => setWantAll(true), 300);
+    return () => window.clearTimeout(t);
+  }, [introDone]);
+
+  const reveal = useRef(false);
+  const pick = useCallback((row: number) => {
+    setPicked(row);
+    setWantAll(true);
+    reveal.current = true;
+  }, []);
+
+  // After a pick, the town's card comes into view. Wide screens: the whole card, its Save image and
+  // Share buttons too, beside the sky. Phones: the top of the page from further down, so the dot's
+  // flight shows above the card (a card scrolled into view would cover it).
+  useEffect(() => {
+    if (!reveal.current || picked === null) return;
+    reveal.current = false;
+    const behavior = animate ? "smooth" : "auto";
+    if (window.matchMedia("(min-width: 900px)").matches) {
+      document.querySelector(".answer-slot .town")?.scrollIntoView({ block: "nearest", behavior });
+    } else if (stepRef.current !== "opening") {
+      window.scrollTo({ top: 0, behavior });
+    }
+  }, [picked, animate]);
+
+  const lookUp = useCallback(() => {
+    document.querySelector<HTMLInputElement>(".search-slot input")?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: animate ? "smooth" : "auto" });
+  }, [animate]);
+
+  const saveImage = useCallback(async () => {
+    if (!places || picked === null || !decoded) return;
+    const guess = errorAt(places, decoded, picked);
+    const label = spelling ? null : current ? shortName(current.label) : undefined;
+    if (!guess || label === undefined) return;
+    const words = imageWords(label, places.name[picked], guess, errorAt(places, spellingDots, picked), spellingFailed);
+    const blob = await shareImage({
+      places,
+      positions: decoded,
+      row: picked,
+      words,
+      colours: {
+        night: token("--night"),
+        ink: token("--ink"),
+        soft: token("--ink-soft"),
+        real: token("--sky-real"),
+        ai: token(spelling ? "--dot-spelling" : "--dot-ai"),
+        spelling: token("--dot-spelling"),
+      },
+      site: window.location.host || "manchitra",
+      font: '"Anek Latin Variable", system-ui, sans-serif',
+    }).catch(() => null);
+    if (!blob) return;
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `manchitra-${places.name[picked].toLowerCase().replace(/[^a-z0-9]+/g, "-")}.png`;
+    a.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+  }, [places, picked, decoded, spellingDots, spellingFailed, spelling, current]);
 
   if (failed) {
     return (
       <main className="page">
-        <h1>Where does AI think your town is?</h1>
+        <h1>India, as an AI remembers it.</h1>
         <p role="alert">The data did not load ({failed}). Reload the page to try again.</p>
       </main>
     );
   }
 
-  const cardProps: PromptCardProps | null =
-    places && row !== null
-      ? {
-          name: places.name[row],
-          where: `${places.state[row]}, ${places.tier[row]}`,
-          modelLabel: spelling || !current ? null : shortName(current.label),
-          layers: spelling || !current ? [] : current.layers,
-          bestLayer: current?.best_layer ?? 0,
-          devSpelling: current?.layers_floor_km ?? null,
-          scaleBest,
-          guess: errorAt(places, decoded, row),
-          spelling: errorAt(places, spellingDots, row),
-          guessFailed: chosenFailed,
-          spellingFailed,
-          centre: centre
-            ? {
-                km: distanceKm(places.lat[row], places.lon[row], centre.lat, centre.lon),
-                direction: direction8(places.lat[row], places.lon[row], centre.lat, centre.lon),
-              }
-            : null,
-          example: selected !== null ? null : spelling || spellingFailed ? "error" : "gain",
-        }
-      : null;
-
-  const failNote = chosenFailed ? failedText(spelling || !current ? null : shortName(current.label)) : "";
-
-  // One live region that stays in the page while the card swaps between loading and loaded, so
-  // screen readers hear each new place (the card itself is drawn and hidden from them).
-  const card = (
-    <>
-      <p className="visually-hidden" aria-live="polite">
-        {cardProps ? promptSummary(cardProps) : failNote}
-      </p>
-      {cardProps ? (
-        <PromptCard {...cardProps} />
-      ) : failNote ? (
-        <div className="prompt-card failed" aria-hidden="true">
-          <p>{failNote}</p>
-        </div>
-      ) : (
-        <div className="prompt-card loading" aria-busy="true">
-          <p className="pc-prompt">
-            <span className="pc-prompt-text">In India, there is a place called</span>
-            <span className="pc-caret" />
-          </p>
-        </div>
-      )}
-    </>
-  );
+  const label = spelling ? "Spelling only" : current ? shortName(current.label) : "";
+  const modelLabel = spelling ? null : label;
+  const skyName = inStory ? (storyModel ? shortName(storyModel.label) : "") : label;
+  const skySpelling = skyTone === "spelling";
+  const lit = emphasisTier ? `${tierPlural(emphasisTier)}, read from inside` : "Read from inside";
+  // While the sky's dots are on their way, or after their file failed, the sky shows no lights
+  // (lib/skyRenderer.ts) and the key and label say so, never naming lights that are not there.
+  const skyFailed = missing.has(inStory ? (storySpelling ? SPELLING : (storyModel?.key ?? "")) : model);
+  const skyWait = skyPositions ? null : modelLine(skySpelling ? null : skyName || "the AI", "", null, skyFailed);
+  const waitName = skySpelling ? "Spelling only" : skyName || "the AI";
+  const waitShort = skyFailed ? `${waitName} did not load` : `Loading ${waitName}…`;
+  const dim = inStory && mode.dim;
+  const guessFailed = missing.has(model);
+  // What the answer slot holds, and what the live region says: the chosen dots failing, the
+  // visitor's town, or the page's own example once the lights are on.
+  let answer: ReactNode = null;
+  let announce = "";
+  if (places && guessFailed) {
+    announce = failedText(modelLabel);
+    answer = <p className="answer-failed">{announce}</p>;
+  } else if (places && picked !== null) {
+    const name = places.name[picked];
+    const first = modelLine(modelLabel, name, errorAt(places, decoded, picked), guessFailed);
+    announce = `${name}, ${placeLine(places, picked).toLowerCase()}. ${first}${
+      spelling ? "" : ` ${spellingLine(errorAt(places, spellingDots, picked), spellingFailed)}`
+    }`;
+    answer = (
+      <TownCard
+        places={places}
+        row={picked}
+        model={spelling ? null : current}
+        models={models}
+        dots={dots}
+        missing={missing}
+        onClose={() => setPicked(null)}
+        onSaveImage={saveImage}
+      />
+    );
+  } else if (places && example !== null && introDone) {
+    const p = {
+      name: places.name[example],
+      modelLabel,
+      guess: errorAt(places, decoded, example),
+      guessFailed,
+      spelling: errorAt(places, spellingDots, example),
+      spellingFailed,
+      how: spelling ? ("spelling" as const) : spellingFailed ? ("error" as const) : ("gain" as const),
+    };
+    announce = answerSummary(p);
+    answer = <ExampleAnswer {...p} />;
+  }
 
   return (
     <>
-      <header className="topbar">
-        <ThemeToggle />
-      </header>
+      <div className="stage-wrap">
+        <div className="stage">
+          {places && (
+            <Sky
+              places={places}
+              positions={skyPositions}
+              tone={skyTone}
+              alt={inStory || spelling ? null : spellingDots}
+              floor={spellingDots}
+              floorFailed={spellingFailed}
+              selected={mode.marks ? shown : null}
+              emphasis={emphasis}
+              dim={dim}
+              label={`${n.toLocaleString("en-IN")} places in India as points of light. Faint points: where the places are. ${
+                skyWait ??
+                (skySpelling
+                  ? "Blue lights: the spelling-only guess."
+                  : `Gold lights: where ${skyName} puts them, read from inside the model.`)
+              }`}
+              onPick={pick}
+              onIntroDone={() => setIntroDone(true)}
+            />
+          )}
+          <p className={dim ? "sky-key dim" : "sky-key"} aria-hidden="true">
+            <span>
+              <span className={skySpelling ? "key key-spelling" : "key key-ai"} />
+              <span className="long">
+                {skyWait
+                  ? skyWait.replace(/\.$/, "")
+                  : skySpelling
+                    ? "Guessed from the spelling alone"
+                    : `${lit} ${skyName || "the AI"}`}
+              </span>
+              <span className="short">
+                {skyWait ? waitShort : skySpelling ? "Spelling-only guesses" : `${lit} ${skyName || "the AI"}`}
+              </span>
+            </span>
+            <span>
+              <span className="key key-real" />
+              <span className="long">Where the places really are</span>
+              <span className="short">Real places</span>
+            </span>
+          </p>
+        </div>
+        <div className="stage-content">
+          <Opening
+            names={names}
+            finalName={promptName}
+            animate={animate}
+            townOpen={picked !== null}
+            answer={answer}
+            announce={announce}
+            lookup={<LookupBox index={index} total={n} onSelect={pick} />}
+            switcher={
+              models.length > 0 && <ModelPicker models={models} value={model} missing={missing} onChange={setChosen} />
+            }
+            total={n}
+            models={models.length}
+          />
+          <Story
+            models={models}
+            model={storyModel}
+            total={n}
+            missing={missing}
+            onSelect={setChosen}
+            onLookup={lookUp}
+          />
+        </div>
+      </div>
       <main className="page">
-        <Hero
-          places={n}
-          models={models.length}
-          lookup={<LookupBox index={index} total={n} onSelect={setSelected} />}
-          card={card}
-          canvas={
-            <>
-              <DotKey spelling={spelling} label={label} />
-              <div className="canvas-panel">
-                {places ? (
-                  <DotCanvas
-                    lat={places.lat}
-                    lon={places.lon}
-                    // Held back until the example is known, so the marker arrives with the dots
-                    // and a late spelling file cannot restart the opening bloom.
-                    decoded={row !== null ? decoded : null}
-                    tone={spelling ? "spelling" : "decoded"}
-                    selected={row}
-                    label={`Scatter plot of ${n.toLocaleString("en-IN")} places in India. Grey rings: real positions. ${
-                      spelling ? "Blue dots: where the spelling-only guess" : `Gold dots: where the decoder reading ${label}`
-                    } puts them.`}
-                  />
-                ) : (
-                  <div className="canvas-wrap loading" aria-busy="true">
-                    Loading places…
-                  </div>
-                )}
-              </div>
-            </>
-          }
-          switcher={
-            models.length > 0 && (
-              <ModelSwitcher models={models} value={model} missing={missing} onChange={setChosen} />
-            )
-          }
-        />
-        <Scorecard models={models} />
-        <Tiers models={models} />
-        <Layers models={models} selected={sectionModel} onSelect={setChosen} />
-        <States models={models} states={states} selected={sectionModel} onSelect={setChosen} />
         <Limits total={n} />
-        <HowItWorks />
-        <Credits models={models} />
+        {models.length > 0 && (
+          <details className="method" id="method">
+            <summary>How we tested, and every number</summary>
+            <HowItWorks />
+            <section className="section" aria-labelledby="numbers-title">
+              <h2 id="numbers-title">Every number, beside the spelling</h2>
+              <ModelTable models={byGain(models)} />
+              <TierTable models={byGain(models)} />
+            </section>
+            <States models={models} states={states} selected={storyModel?.key ?? ""} onSelect={setChosen} />
+          </details>
+        )}
       </main>
+      <SiteFooter places={places} models={models} total={n} onLookup={lookUp} />
     </>
   );
 }
