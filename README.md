@@ -12,8 +12,8 @@ and compare with the real position, for thousands of places and several models.
 Every accuracy number is reported beside a spelling-only baseline from the same test places,
 because Indian place names often give away their region ("-pur", "-halli").
 
-The site, when released, draws dots only: real positions and decoded positions. It is not a map
-and shows no boundaries.
+The site, https://manchitra-india.vercel.app, draws dots only: real positions and decoded
+positions. It is not a map and shows no boundaries.
 
 ## Results
 
